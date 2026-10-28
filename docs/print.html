@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cb20a298.js";
+            window.path_to_searchindex_js = "searchindex-4ea9d3f3.js";
         </script>
 
         <!-- Custom JS scripts for mdbook-pdf PDF generation -->
@@ -205,11 +205,11 @@
                         <h1 id="botnana-control"><a class="header" href="#botnana-control">Botnana Control</a></h1>
 <div style="text-align: right">
 <h2 id="the-official-user-manual"><a class="header" href="#the-official-user-manual">The Official User Manual</a></h2>
-<h3 id="version-11419"><a class="header" href="#version-11419">Version 1.14.19</a></h3>
-<h4 id="document-revision-11文件修訂-11"><a class="header" href="#document-revision-11文件修訂-11">Document Revision 11（文件修訂 11）</a></h4>
+<h3 id="version-11420"><a class="header" href="#version-11420">Version 1.14.20</a></h3>
+<h4 id="document-revision-12文件修訂-12"><a class="header" href="#document-revision-12文件修訂-12">Document Revision 12（文件修訂 12）</a></h4>
 <p>Author: Sirius Wu</p>
 <p>Copyright © 2025 Mapacode Inc. All rights reserved.</p>
-<p>October 19, 2026</p>
+<p>October 28, 2026</p>
 </div>
 
 <div style="break-before: page; page-break-before: always;"></div>
@@ -294,7 +294,7 @@
 <tr><td>Operating system</td><td>Linux distribution Debian Buster 4.19.232-rt104</td></tr>
 <tr><td>Real-time System</td><td>Preempt RT + Xenomai 3.2.3 Mercury Core</td></tr>
 <tr><td>EtherCAT Master</td><td>BotnanaCAT 2.0.1 based on IgH EtherCAT master branch stable 1.5 commit c8a512ac0</td></tr>
-<tr><td>Botnana Control</td><td>v1.14 (最新發布版本 v1.14.19)</td></tr>
+<tr><td>Botnana Control</td><td>v1.14 (最新發布版本 v1.14.20)</td></tr>
 <tr><td>Period</td><td>2 ms (可於設定檔調整)</td></tr>
 <tr><td>BN-B3A-10S 可控軸數</td><td>1–10</td></tr>
 <tr><td>支援 EtherCAT 從站數</td><td>1–16</td></tr>
@@ -4269,6 +4269,23 @@ repeat
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="版本說明"><a class="header" href="#版本說明">版本說明</a></h1>
+<h2 id="11420-版"><a class="header" href="#11420-版">1.14.20 版</a></h2>
+<p>1.14.20 版解決模組化 EtherCAT 耦合器（如鳴志 MOONS’ MET2-EC00）拓撲掃描後無法儲存設定之現場問題，導入映射指紋（Mapping Fingerprint）草稿自動採納機制，並於人機介面（HMI）依實體背板插槽順序精確呈現各切片通道。</p>
+<h3 id="複合閘道器映射指紋自動採納與設定儲存"><a class="header" href="#複合閘道器映射指紋自動採納與設定儲存">複合閘道器映射指紋自動採納與設定儲存</a></h3>
+<ul>
+<li><strong>拓撲提案指紋採納</strong>：於掃描模組化耦合器後，將執行期探索所得之 <code>mapping_fingerprint</code> 與 <code>is_compound_gateway</code> 自動採納至拓撲調和草稿中。初次上線（<code>None -&gt; Some</code>）時將草稿標記為已修改（dirty），正確啟用 HMI <strong>「確認、儲存並啟動」</strong> 按鈕。</li>
+<li><strong>身分一致性檢核閘門</strong>：採納指紋前驗證位置 $P$ 之從站廠牌（<code>vendor_id</code>）與產品代碼（<code>product_code</code>），防止因匯流排移位或硬體更換而誤採納指紋。</li>
+<li><strong>重新調校審核義務</strong>：當實體切片遭更動或更換（<code>Some(old) -&gt; Some(new)</code>）時，自動於 <code>slave:{P}:mapping-fingerprint</code> 產生 <code>ProcessDataIo</code> 審核義務，要求操作員於儲存前明確審核並確認接線。</li>
+<li><strong>探索未完成防護</strong>：若探索未完整取得指紋（<code>None</code>），絕不以空值覆蓋既有已調校指紋，嚴格防範設定遺失。</li>
+<li><strong>審核識別碼消除碰撞</strong>：確保所有拓撲維護審核項目識別碼全域唯一，杜絕子裝置移動審核與閘道器切片更動審核之間之確認衝突。</li>
+</ul>
+<h3 id="模組切片合成與實體插槽順序呈現"><a class="header" href="#模組切片合成與實體插槽順序呈現">模組切片合成與實體插槽順序呈現</a></h3>
+<ul>
+<li><strong>實體插槽順序呈現</strong>：依實體背板插槽順序（$s = 0, 1, \dots$）合成 <code>ModularSliceDescriptor</code>。HMI 從站設定畫面依序顯示實體切片區塊（例如 <code>MET2-AI04</code> [插槽 0] $\to$ <code>MET2-AO04</code> [插槽 1] $\to$ <code>MET2-DI16</code> [插槽 2] $\to$ <code>MET2-DO16-N</code> [插槽 3]），取代以往固定通道類型排序。</li>
+<li><strong>單調遞增全域通道編號</strong>：針對相同類型之重複切片，依方向單調遞增配置通道編號，同時無縫保持 Forth 即時原語與 WebSocket 通道之 1-based 全域定址透明相容。</li>
+<li><strong>型錄驗證與總數檢核</strong>：嚴格驗證實體切片識別碼是否符合型錄清單（<code>0x8221</code>..<code>0x8225</code>），並於輸出描述前驗證通道總數是否一致。</li>
+<li><strong>零漂移回溯相容性</strong>：所有非模組化從站（Delta/Syn-Tek R1、Beckhoff、馬達驅動器等）完全保留原生扁平 I/O 結構，設定檔描述保證 100% 位元級向後相容。</li>
+</ul>
 <h2 id="11419-版"><a class="header" href="#11419-版">1.14.19 版</a></h2>
 <p>1.14.19 版全面支援鳴志（MOONS’）MET2-EC00 模組化耦合器之數位與類比擴充切片混編調校，導入 ETG.5001 模組化插槽 PDO 位址解析機制，實現 SDO <code>0xF050</code>/<code>0xF030</code> 背板插槽先行探索、2 位元組 <code>UINT</code> 子索引 0 SDO 彈性讀取，並於 EtherCAT 拓撲診斷中加入結構化 <code>startupError</code> 郵箱錯誤通報機制。</p>
 <h3 id="moons-met2-ec00-數位與類比模組混編擴充"><a class="header" href="#moons-met2-ec00-數位與類比模組混編擴充">MOONS’ MET2-EC00 數位與類比模組混編擴充</a></h3>

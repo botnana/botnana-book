@@ -1,5 +1,22 @@
 # Release Notes
 
+## Version 1.14.20
+
+Version 1.14.20 resolves modular EtherCAT gateway topology commissioning and configuration persistence issues, introduces automatic mapping fingerprint proposal adoption, and presents modular slice channels in physical backplane slot order in the HMI.
+
+### Compound Gateway Mapping Fingerprint Adoption & HMI Save Action
+- **Proposal Fingerprint Adoption**: Reconciles discovered `mapping_fingerprint` and `is_compound_gateway` into the topology reconciliation draft when scanning modular couplers (e.g. MOONS' MET2-EC00). Transitions the draft to dirty on initial commissioning (`None -> Some`), cleanly enabling the HMI **"Approve, save, and start"** button.
+- **Identity Agreement Gate**: Validates `vendor_id` and `product_code` before fingerprint adoption, preventing accidental adoption across bus shifts or replaced hardware.
+- **Re-Commissioning Review Obligations**: Surfaces explicit review obligations on `slave:{P}:mapping-fingerprint` under `ProcessDataIo` whenever physical slices are moved or swapped (`Some(old) -> Some(new)`), requiring operator review before persistence.
+- **Fail-Closed Discovery Handling**: Preserves existing commissioned fingerprints when live discovery is incomplete (`None`), preventing accidental configuration erasure.
+- **Review ID Disambiguation**: Enforces strict review ID uniqueness across all topology maintenance reviews, preventing operator acknowledgement collisions between child device moves and gateway slice changes.
+
+### Modular Slice Synthesis & Physical Slot-Order Presentation
+- **Physical Slot Ordering**: Synthesizes `ModularSliceDescriptor` items in physical backplane slot order ($s = 0, 1, \dots$). The HMI Slave Configuration view now renders slice sections in physical slot sequence (e.g. `MET2-AI04` [slot 0] $\to$ `MET2-AO04` [slot 1] $\to$ `MET2-DI16` [slot 2] $\to$ `MET2-DO16-N` [slot 3]) rather than hardcoded channel type order.
+- **Monotonic Global Channel Indexing**: Allocates channel numbers monotonically per I/O direction across repeated modular slices, while maintaining transparent 1-based global addressing for Forth runtime primitives and WebSockets.
+- **Catalog Verification & Sum Checks**: Validates detected modular slice identifiers against an authoritative catalog (`0x8221`..`0x8225`) and verifies channel sum consistency before emitting slice metadata.
+- **Zero-Drift Backward Compatibility**: Preserves legacy flat I/O rendering and bit-for-bit descriptor compatibility for all non-modular slaves (Delta/Syn-Tek R1, Beckhoff, drives).
+
 ## Version 1.14.19
 
 Version 1.14.19 delivers complete mixed Digital and Analog I/O slice commissioning for MOONS' MET2-EC00 modular couplers, ETG.5001 slot-based PDO address resolution, upfront SDO `0xF050`/`0xF030` physical slice discovery, flexible 2-byte UINT subindex 0 SDO uploads, and structured `startupError` reporting in EtherCAT topology diagnostics.
