@@ -121,6 +121,7 @@ Typical consequences include:
 | Unique move | Identity-bound references may move, but position-dependent assumptions still require review. |
 | Unlike replacement | Device-specific settings are cleared rather than copied to different hardware. |
 | Ambiguous identical devices | Botnana Control does not guess a move; unmatched settings are conservatively cleared. |
+| `MappingChanged` (Modular gateway slice change) | Adopting a complete scan populates `[[slaves.slots]]` and a `v2` `mapping_fingerprint`, preserves matching slots' overrides, and raises a `ProcessDataIo` review when slices differ or carry custom settings. |
 
 Do not accept a cleared or default value merely to enable saving. If a
 consequence is not intended, cancel, correct the hardware or plan, scan again,

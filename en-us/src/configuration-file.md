@@ -20,7 +20,10 @@ controller from starting or can configure unintended motion.
 Saving a profile does not alter the running controller. The **Active
 controller** values remain those selected at its successful start until a later
 controlled start selects the saved profile. A normal **Rescan EtherCAT** uses
-the last-working settings rather than newly saved values.
+the last-working settings rather than newly saved values. When `PREOP`-gated
+settings (such as modular coupler analog ranges or filters) are saved while the
+controller is **Ready**, the HMI displays a persistent **Restart & Apply Saved
+Config** banner to trigger a confirmed controlled restart.
 
 ### File and Server Sections
 
@@ -60,6 +63,9 @@ Each saved EtherCAT slave is represented by `[[slaves]]`.
 | `vendor_id` | Expected EtherCAT vendor identifier, stored as a decimal integer. |
 | `product_code` | Expected EtherCAT product code, stored as a decimal integer. |
 | `wd_proc_data_enabled` | Enables the slave process-data watchdog when `true`. |
+| `is_compound_gateway` | Marks a modular backplane coupler whose slice layout is verified by `mapping_fingerprint`. |
+| `mapping_fingerprint` | Expected ordered mapping hash (`v1` for legacy empty-`slots` profiles; `v2` when `slots` is populated). |
+| `slots` | Optional declarative backplane slice list for modular couplers, written as `[[slaves.slots]]`. |
 | `devices` | Product-specific channel and device configuration. In TOML, populated entries are written as `[[slaves.devices]]`. |
 
 Vendor ID and product code are permanently read-only in the built-in **Slave
@@ -71,8 +77,26 @@ Device fields depend on the detected product and may include homing method,
 home offset, homing speeds, acceleration, profile limits, I/O selection,
 encoder settings, or product-specific process-data configuration. Use only the
 fields exposed for that device by **Slave Configuration** or the applicable
-product commissioning instructions. Do not copy another product's device
-block.
+product commissioning instructions. Do not copy another product's device block.
+
+#### Modular Coupler Slot Sections (`[[slaves.slots]]`)
+
+For supported modular couplers (such as MOONS' `MET2-EC00`), each installed
+backplane slice may be declared in contiguous ascending order under
+`[[slaves.slots]]`:
+
+| TOML field | Meaning and constraints |
+|---|---|
+| `slot` | One-based physical slot number (`1..=N`, contiguous ascending). |
+| `ident` | Non-zero 32-bit module identity reported in CoE `0xF050`. |
+| `channel_start` | Optional one-based starting channel offset for sparse headroom pinning; omit or set `null` for `0`-channel pass-through slices. Read-only in the HMI (`motion.toml`-only). |
+| `analog_modes` | Optional per-channel mode names (for example `"0-10V"`, `"-10-10V"`, `"4-20mA"`). Editable in **Slave Configuration**. |
+| `filters` | Optional per-bank `u8` (`0..=255`) hardware filter values. Editable in **Slave Configuration**. |
+
+Changing `analog_modes`, `filters`, or `channel_start` does not alter the
+canonical `v2` `mapping_fingerprint`; adding, removing, swapping, or reordering
+slices still fails closed at boot until re-commissioned. Removing custom mode or
+filter overrides resets hardware parameters to catalog defaults on warm boot.
 
 ### Group Sections
 

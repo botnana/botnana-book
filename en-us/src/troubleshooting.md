@@ -126,6 +126,8 @@ The generated `botnana-support-<timestamp>.zip` archive contains critical operat
 * `metadata.json`: Botnana Control package version, system uptime, and `bnc-motion` / `bnc-hmi` systemd service states and restart counts.
 * `ethercat/topology.json`: EtherCAT fieldbus topology snapshot across restarts, including:
   * `detectedModules`: Slices detected on modular compound gateways (such as MOONS' MET2-EC00) via upfront SDO `0xF050` reads.
+  * `alState` / `alStatusCode`: Post-activation EtherCAT AL state and ESC register `0x0134` status code (`"OP"` and `"0x0000"` when healthy).
   * `startupError`: If a slave fails during startup (`startupFailed: true`), this field captures the exact mailbox error message and SDO abort code (e.g. `"slave 1 startup mailbox error: Failed to read entry count for PDO 0x1A01:00: Capability absent"`).
   * `syncs`: Sync Manager PDO mappings and directions.
+  * *Per-slot runtime status (`<slave> .slave`)*: On MOONS' `MET2-EC00`, `slot_err.<slot>.<slave>` exposes each slice's 16-bit `:01 Err` word; `65535` (`0xFFFF`) on `MET2-AI04` or `MET2-AO04` indicates missing external DC 24V field power on the slice terminal block.
 * `logs/current/bnc-motion.jsonl`: Real-time motion controller journal logs, including structured `coeDiscoveryFailed` and `startupMailboxError` events.

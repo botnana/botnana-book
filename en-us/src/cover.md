@@ -4,14 +4,14 @@
 
 ## The Official User Manual
 
-### Version 1.14.20
+### Version 1.14.21
 
-#### Document Revision 12
+#### Document Revision 13
 
 Author: Sirius Wu
 
 Copyright © 2025 Mapacode Inc. All rights reserved.
 
-October 28, 2026
+December 27, 2026
 
 </div>

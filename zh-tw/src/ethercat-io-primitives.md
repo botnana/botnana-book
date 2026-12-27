@@ -66,12 +66,14 @@ BECKHOFF AI 模組有提供此一狀態，其錯誤的狀況有以下兩種：
 * Over range
 * Under range
 
+在鳴志 `MET2-AI04` 切片上，此狀態亦由該實體插槽之 `:01 Err` 錯誤字組即時計算（同時支援 `INT` 與 `UINT` 模式），包含外部 24V 電源缺失（`0xFFFF`）。
+
 #### `ec-ain-validity  ( ch n -- validity )`
 
 取得 EtherCAT 從站編號 `n`，第 `ch` 管道的類比輸入是否有效。
 
 BECKHOFF AI 模組有提供此一狀態，表示該管道資料有正確地被主站使用 EtherCAT PDO 讀取。
-原始資料 `0 = valid, 1 = invalid`，為避免字義上混淆，主站在取得資料時就進行反向的操作。
+原始資料 `0 = valid, 1 = invalid`，為避免字義上混淆，主站在取得資料時就進行反向的操作。在鳴志 `MET2-AI04` 切片上，此有效狀態亦由插槽之 `:01 Err` 錯誤字組推導（通道發生錯誤時為 `0`）。
 
 #### `ec-aout! ( value ch n -- )`
 
@@ -119,6 +121,8 @@ BECKHOFF AI 模組有提供此一狀態，表示該管道資料有正確地被�
 
     $11 1 2 ec-wdout!  \ 設定 EtherCAT 從站編號 2，第 1 與 5 管道的數位輸出。
     1   2 2 ec-wdout!  \ 設定 EtherCAT 從站編號 2，第 33 管道的數位輸出。
+
+於模組化耦合器（如鳴志 `MET2-EC00`）上，字組 `index` 會依通道數動態擴展（`max(2, ceil(len / 32))`，最多支援 `16` 個字組 / `512` 個數位輸出），並自動跳過稀疏 `channel_start` 預留之空缺通道。
 
 #### `max-pwm-period@  ( n -- period )`
 

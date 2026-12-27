@@ -66,12 +66,14 @@ The BECKHOFF AI module provides this state, with two types of error:
 * Over range
 * Under range
 
+On MOONS' `MET2-AI04` slices, this state is also derived from the physical slot's `:01 Err` word (both `INT` and `UINT` modes), including missing external 24V field power (`0xFFFF`).
+
 #### `ec-ain-validity  ( ch n -- validity )`
 
 Get whether the analog input on EtherCAT slave `n`, channel `ch` is valid.
 
 The Beckhoff analog-input module provides this status to indicate whether the master read the channel data correctly using an EtherCAT PDO.
-Originally published `0 = valid, 1 = invalid`In order to avoid literal confusion, reverse operations are carried out when the data is obtained.
+Originally published `0 = valid, 1 = invalid`In order to avoid literal confusion, reverse operations are carried out when the data is obtained. On MOONS' `MET2-AI04` slices, validity is likewise derived from the slot's `:01 Err` word (`0` when the channel reports an error).
 
 #### `ec-aout! ( value ch n -- )`
 
@@ -119,6 +121,8 @@ example command:
 
     $11 1 2 ec-wdout!  \ Set the digital output of EtherCAT slave numbers 2, 1 and 5.
     1   2 2 ec-wdout!  \ Set the digital output of EtherCAT slave number 2, channel 33.
+
+On modular couplers (such as MOONS' `MET2-EC00`), word `index` scales dynamically (`max(2, ceil(len / 32))`, up to `16` words for `512` digital outputs) and automatically skips unmapped sparse `channel_start` gaps.
 
 #### `max-pwm-period@  ( n -- period )`
 

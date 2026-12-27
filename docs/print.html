@@ -37,34 +37,8 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4ea9d3f3.js";
+            window.path_to_searchindex_js = "searchindex-ad7b3e6b.js";
         </script>
-
-        <!-- Custom JS scripts for mdbook-pdf PDF generation -->
-        <script type='text/javascript'>
-            let markAllContentHasLoadedForPrinting = () =>
-                window.setTimeout(
-                    () => {
-                        let p = document.createElement('div');
-                        p.setAttribute('id', 'content-has-all-loaded-for-mdbook-pdf-generation');
-                        document.body.appendChild(p);
-                    }, 100
-                );
-
-            window.addEventListener('load', () => {
-                // Expand all the <details> elements for printing.
-                r = document.getElementsByTagName('details');
-                for (let i of r)
-                    i.open = true;
-
-                try {
-                    MathJax.Hub.Register.StartupHook('End', markAllContentHasLoadedForPrinting);
-                } catch (e) {
-                    markAllContentHasLoadedForPrinting();
-                }
-            });
-        </script>
-    <div style="display: none"><a href="#cover">cover</a><a href="#index">index</a><a href="#hardware">hardware</a><a href="#bn-b3a">bn-b3a</a><a href="#software">software</a><a href="#system-archetecture">system-archetecture</a><a href="#botnana-control-tutorial">botnana-control-tutorial</a><a href="#ethercat-controller-recovery">ethercat-controller-recovery</a><a href="#ethercat-topology-maintenance">ethercat-topology-maintenance</a><a href="#configuration-file">configuration-file</a><a href="#programming">programming</a><a href="#json-api">json-api</a><a href="#real-time-script-api">real-time-script-api</a><a href="#host-primitives">host-primitives</a><a href="#ethercat-primitives">ethercat-primitives</a><a href="#ethercat-drive-primitives">ethercat-drive-primitives</a><a href="#ethercat-io-primitives">ethercat-io-primitives</a><a href="#ethercat-uart-primitives">ethercat-uart-primitives</a><a href="#ethercat-encoder-primitives">ethercat-encoder-primitives</a><a href="#ethercat-gateway-primitives">ethercat-gateway-primitives</a><a href="#axis-group">axis-group</a><a href="#known-working-hardware">known-working-hardware</a><a href="#release-notes">release-notes</a><a href="#update-software">update-software</a><a href="#troubleshooting">troubleshooting</a><a href="#faq">faq</a><a href="#faq-login-linux">faq-login-linux</a><a href="#faq-gadget">faq-gadget</a></div>
         <!-- Start loading toc.js asap -->
         <script src="toc-d45a6f4d.js"></script>
     </head>
@@ -205,11 +179,11 @@
                         <h1 id="botnana-control"><a class="header" href="#botnana-control">Botnana Control</a></h1>
 <div style="text-align: right">
 <h2 id="the-official-user-manual"><a class="header" href="#the-official-user-manual">The Official User Manual</a></h2>
-<h3 id="version-11420"><a class="header" href="#version-11420">Version 1.14.20</a></h3>
-<h4 id="document-revision-12文件修訂-12"><a class="header" href="#document-revision-12文件修訂-12">Document Revision 12（文件修訂 12）</a></h4>
+<h3 id="version-11421"><a class="header" href="#version-11421">Version 1.14.21</a></h3>
+<h4 id="document-revision-13文件修訂-13"><a class="header" href="#document-revision-13文件修訂-13">Document Revision 13（文件修訂 13）</a></h4>
 <p>Author: Sirius Wu</p>
 <p>Copyright © 2025 Mapacode Inc. All rights reserved.</p>
-<p>October 28, 2026</p>
+<p>December 27, 2026</p>
 </div>
 
 <div style="break-before: page; page-break-before: always;"></div>
@@ -294,7 +268,7 @@
 <tr><td>Operating system</td><td>Linux distribution Debian Buster 4.19.232-rt104</td></tr>
 <tr><td>Real-time System</td><td>Preempt RT + Xenomai 3.2.3 Mercury Core</td></tr>
 <tr><td>EtherCAT Master</td><td>BotnanaCAT 2.0.1 based on IgH EtherCAT master branch stable 1.5 commit c8a512ac0</td></tr>
-<tr><td>Botnana Control</td><td>v1.14 (最新發布版本 v1.14.20)</td></tr>
+<tr><td>Botnana Control</td><td>v1.14 (最新發布版本 v1.14.21)</td></tr>
 <tr><td>Period</td><td>2 ms (可於設定檔調整)</td></tr>
 <tr><td>BN-B3A-10S 可控軸數</td><td>1–10</td></tr>
 <tr><td>支援 EtherCAT 從站數</td><td>1–16</td></tr>
@@ -915,6 +889,7 @@ configuration</strong> 及 <strong>Reference only</strong>。</li>
 <tr><td>唯一裝置移動</td><td>依身分綁定的參照可能跟著移動，但仍須檢查和位置有關的假設。</td></tr>
 <tr><td>不同型號更換</td><td>裝置專用設定會清除，不會複製到不同硬體。</td></tr>
 <tr><td>無法區分的相同裝置</td><td>Botnana Control 不會猜測移動關係；無法配對的設定會保守地清除。</td></tr>
+<tr><td><code>MappingChanged</code>（模組化閘道器切片變更）</td><td>採用完整掃描會自動寫入 <code>[[slaves.slots]]</code> 與 <code>v2</code> <code>mapping_fingerprint</code>，保留相符插槽之既有覆寫設定，並在切片變更或含自訂參數時提出 <code>ProcessDataIo</code> 審核。</td></tr>
 </tbody>
 </table>
 </div>
@@ -975,7 +950,7 @@ waiting</strong> 並加以確認，該次嘗試會取消、內部檢查工作階
 <p><strong>升級保護機制</strong>：在進行 Botnana Control Debian 套件更新或升級時，系統會完整保留既有的 <code>/etc/botnana-control/motion.toml</code> 設定檔，絕不覆蓋機台已校正的參數。</p>
 </blockquote>
 <p>HMI 尚有草稿或正在進行拓撲維護時，請勿直接於後台編輯檔案。若經授權必須手動編輯，應先依現場維修程序停止控制器，並備份完整檔案。即使設定檔語法正確，內容錯誤仍可能使控制器無法啟動或造成非預期運動設定。</p>
-<p>儲存設定不會改變運作中的控制器。<strong>Active controller</strong> 會保留控制器成功啟動時選用的值，直到之後的受控啟動選用已儲存設定為止。一般 <strong>Rescan EtherCAT</strong> 會使用上次正常運作設定，不會使用剛儲存的值。</p>
+<p>儲存設定不會改變運作中的控制器。<strong>Active controller</strong> 會保留控制器成功啟動時選用的值，直到之後的受控啟動選用已儲存設定為止。一般 <strong>Rescan EtherCAT</strong> 會使用上次正常運作設定，不會使用剛儲存的值。當控制器處於 <strong>Ready</strong> 狀態並儲存需於 <code>PREOP</code> 生效的參數（例如模組化耦合器類比範圍或濾波設定）時，HMI 會持續顯示 <strong>Restart &amp; Apply Saved Config</strong> 橫幅，供操作員確認並執行受控重啟套用。</p>
 <h3 id="file-及-server-區段"><a class="header" href="#file-及-server-區段">File 及 Server 區段</a></h3>
 <div class="table-wrapper">
 <table>
@@ -1022,6 +997,9 @@ waiting</strong> 並加以確認，該次嘗試會取消、內部檢查工作階
 <tr><td><code>vendor_id</code></td><td>預期的 EtherCAT 供應商識別碼，以十進位整數儲存。</td></tr>
 <tr><td><code>product_code</code></td><td>預期的 EtherCAT 產品代碼，以十進位整數儲存。</td></tr>
 <tr><td><code>wd_proc_data_enabled</code></td><td>設為 <code>true</code> 時啟用從站程序資料看門狗。</td></tr>
+<tr><td><code>is_compound_gateway</code></td><td>標記此從站為模組化背板耦合器，啟動時會依 <code>mapping_fingerprint</code> 驗證切片配置。</td></tr>
+<tr><td><code>mapping_fingerprint</code></td><td>預期的有序映射指紋（空 <code>slots</code> 舊設定使用 <code>v1</code>；有 <code>slots</code> 時使用 <code>v2</code>）。</td></tr>
+<tr><td><code>slots</code></td><td>模組化耦合器之選用宣告式背板切片清單，在 TOML 中寫成 <code>[[slaves.slots]]</code>。</td></tr>
 <tr><td><code>devices</code></td><td>產品專用通道及裝置設定；有內容時在 TOML 中寫成 <code>[[slaves.devices]]</code>。</td></tr>
 </tbody>
 </table>
@@ -1032,6 +1010,23 @@ waiting</strong> 並加以確認，該次嘗試會取消、內部檢查工作階
 加速度、輪廓限制、I/O 選擇、編碼器設定或產品專用程序資料設定。只使用 <strong>Slave
 Configuration</strong> 對該裝置顯示的欄位，或遵循適用的產品試車說明；不要複製其他產品
 的裝置區塊。</p>
+<h4 id="模組化耦合器插槽區段slavesslots"><a class="header" href="#模組化耦合器插槽區段slavesslots">模組化耦合器插槽區段（<code>[[slaves.slots]]</code>）</a></h4>
+<p>針對支援的模組化耦合器（如鳴志 <code>MET2-EC00</code>），可於 <code>[[slaves.slots]]</code> 以由 1 起算之連續遞增順序列出各背板切片：</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>TOML 欄位</th><th>意義及限制</th></tr>
+</thead>
+<tbody>
+<tr><td><code>slot</code></td><td>從 1 起算的實體插槽編號（<code>1..=N</code>，連續遞增）。</td></tr>
+<tr><td><code>ident</code></td><td>CoE <code>0xF050</code> 回報之非零 32 位元模組識別碼。</td></tr>
+<tr><td><code>channel_start</code></td><td>選用的 1-based 起始通道偏移（用於預留稀疏通道空間）；<code>0</code> 通道穿透切片請省略或設為 <code>null</code>。此欄位僅於 <code>motion.toml</code> 設定（HMI 唯讀）。</td></tr>
+<tr><td><code>analog_modes</code></td><td>選用的各通道類比模式名稱清單（例如 <code>"0-10V"</code>、<code>"-10-10V"</code>、<code>"4-20mA"</code>），可於 <strong>Slave Configuration</strong> 編輯。</td></tr>
+<tr><td><code>filters</code></td><td>選用的各組 <code>u8</code>（<code>0..=255</code>）硬體濾波數值，可於 <strong>Slave Configuration</strong> 編輯。</td></tr>
+</tbody>
+</table>
+</div>
+<p>修改 <code>analog_modes</code>、<code>filters</code> 或 <code>channel_start</code> 不會改變正規化 <code>v2</code> <code>mapping_fingerprint</code>；但新增、移除、更換或重新排列切片仍會在啟動時中止並要求重新調校。移除自訂模式或濾波覆寫後，暖重啟會自動將硬體參數重設回型錄預設值。</p>
 <h3 id="group-區段"><a class="header" href="#group-區段">Group 區段</a></h3>
 <p>每個 <code>[[group]]</code> 項目定義一個協同運作的軸組。</p>
 <div class="table-wrapper">
@@ -2893,10 +2888,11 @@ deploy pp-test ;deploy       \ 在 Background Task 執行 pp-test
 <li>Over range</li>
 <li>Under range</li>
 </ul>
+<p>在鳴志 <code>MET2-AI04</code> 切片上，此狀態亦由該實體插槽之 <code>:01 Err</code> 錯誤字組即時計算（同時支援 <code>INT</code> 與 <code>UINT</code> 模式），包含外部 24V 電源缺失（<code>0xFFFF</code>）。</p>
 <h4 id="ec-ain-validity---ch-n----validity-"><a class="header" href="#ec-ain-validity---ch-n----validity-"><code>ec-ain-validity  ( ch n -- validity )</code></a></h4>
 <p>取得 EtherCAT 從站編號 <code>n</code>，第 <code>ch</code> 管道的類比輸入是否有效。</p>
 <p>BECKHOFF AI 模組有提供此一狀態，表示該管道資料有正確地被主站使用 EtherCAT PDO 讀取。
-原始資料 <code>0 = valid, 1 = invalid</code>，為避免字義上混淆，主站在取得資料時就進行反向的操作。</p>
+原始資料 <code>0 = valid, 1 = invalid</code>，為避免字義上混淆，主站在取得資料時就進行反向的操作。在鳴志 <code>MET2-AI04</code> 切片上，此有效狀態亦由插槽之 <code>:01 Err</code> 錯誤字組推導（通道發生錯誤時為 <code>0</code>）。</p>
 <h4 id="ec-aout--value-ch-n----"><a class="header" href="#ec-aout--value-ch-n----"><code>ec-aout! ( value ch n -- )</code></a></h4>
 <p>設定 EtherCAT 從站編號 <code>n</code>，第 <code>ch</code> 管道的類比輸出為 <code>value</code>。</p>
 <p>命令範例:</p>
@@ -2927,6 +2923,7 @@ deploy pp-test ;deploy       \ 在 Background Task 執行 pp-test
 <pre><code>$11 1 2 ec-wdout!  \ 設定 EtherCAT 從站編號 2，第 1 與 5 管道的數位輸出。
 1   2 2 ec-wdout!  \ 設定 EtherCAT 從站編號 2，第 33 管道的數位輸出。
 </code></pre>
+<p>於模組化耦合器（如鳴志 <code>MET2-EC00</code>）上，字組 <code>index</code> 會依通道數動態擴展（<code>max(2, ceil(len / 32))</code>，最多支援 <code>16</code> 個字組 / <code>512</code> 個數位輸出），並自動跳過稀疏 <code>channel_start</code> 預留之空缺通道。</p>
 <h4 id="max-pwm-period---n----period-"><a class="header" href="#max-pwm-period---n----period-"><code>max-pwm-period@  ( n -- period )</code></a></h4>
 <p>取得 EtherCAT 從站編號 <code>n</code>， PWM 模組支援的最大周期時間 <code>period</code> [us]。</p>
 <h4 id="min-pwm-period---n----period-"><a class="header" href="#min-pwm-period---n----period-"><code>min-pwm-period@  ( n -- period )</code></a></h4>
@@ -4269,6 +4266,24 @@ repeat
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="版本說明"><a class="header" href="#版本說明">版本說明</a></h1>
+<h2 id="11421-版"><a class="header" href="#11421-版">1.14.21 版</a></h2>
+<p>1.14.21 版完成鳴志（MOONS’）<code>MET2-EC00</code> 模組化 EtherCAT 耦合器之硬體啟用流程、擴充型 I/O 容量、各插槽錯誤診斷遙測、宣告式 <code>[[slaves.slots]]</code> 設定與描述子驅動之 HMI 編輯功能，並已於 5 切片數位與類比混編實機機架（<code>MET2-DI16</code>、<code>MET2-DI16</code>、<code>MET2-DO16-N</code>、<code>MET2-AO04</code>、<code>MET2-AI04</code>）完成驗證。</p>
+<h3 id="moons-met2-ec00-硬體啟用與啟用後診斷"><a class="header" href="#moons-met2-ec00-硬體啟用與啟用後診斷">MOONS’ MET2-EC00 硬體啟用與啟用後診斷</a></h3>
+<ul>
+<li><strong><code>PREOP -&gt; OP</code> 硬體啟用</strong>：保留 <code>PdoConfig="false"</code> 配置並正確啟用 SM2/SM3 同步管理器；於需要之耦合器下載 <code>0xF030</code>（設定模組清單），並於 <code>V1.2.3</code> 之 <code>0xF030:00</code> 已相符時安全略過唯讀子索引（<code>0x06090011</code>）；同時為類比通道提供唯讀虛擬 <code>ain_enabled</code>/<code>aout_enabled</code> 相容狀態。</li>
+<li><strong>啟用後 AL 狀態證據</strong>：<code>ethercat/topology.json</code> 新增非阻塞式啟用後 <code>alState</code> 與 <code>alStatusCode</code>（ESC 暫存器 <code>0x0134</code>，<code>OP</code> 正常狀態為 <code>0x0000</code>），與 <code>startupError</code> 並列呈現。</li>
+</ul>
+<h3 id="擴充型模組化-io-容量與各插槽錯誤遙測"><a class="header" href="#擴充型模組化-io-容量與各插槽錯誤遙測">擴充型模組化 I/O 容量與各插槽錯誤遙測</a></h3>
+<ul>
+<li><strong>容量上限與動態字組封裝</strong>：每方向上限提升至 <code>512</code> 個數位通道與 <code>128</code> 個類比通道，每從站可指派 <code>64</code> 個 PDO 與 <code>640</code> 個 PDO 項目，拓撲診斷檔上限擴充至 <code>256 KiB</code>。<code>din_wd</code>/<code>dout_wd</code> 與 <code>ec-wdout!</code> 改採 <code>max(2, ceil(len / 32))</code> 動態配置（每從站最多 16 個 32 位元字組）。</li>
+<li><strong>插槽 <code>:01 Err</code> 與輸出鉗位</strong>：公開各實體插槽錯誤字組 <code>slot_err.&lt;slot&gt;.&lt;slave&gt;</code>，於 <code>INT</code> 與 <code>UINT</code> 模式下皆依 <code>MET2-AI04</code> 之 <code>:01 Err</code> 半位元組計算 <code>ec-ain-error</code> 與 <code>ec-ain-validity</code>，並對 <code>ec-aout!</code> 寫入值執行飽和鉗位保護。</li>
+</ul>
+<h3 id="宣告式-slavesslotsmappingchanged-與-hmi-控制項"><a class="header" href="#宣告式-slavesslotsmappingchanged-與-hmi-控制項">宣告式 <code>[[slaves.slots]]</code>、<code>MappingChanged</code> 與 HMI 控制項</a></h3>
+<ul>
+<li><strong>宣告式插槽設定與 <code>v2</code> 指紋</strong>：於 <code>motion.toml</code> 儲存 <code>[[slaves.slots]]</code>（<code>slot</code>、<code>ident</code>、稀疏 <code>channel_start</code>、<code>analog_modes</code>、<code>filters</code>），搭配正規化 <code>v2</code> 映射指紋。修改量測範圍、濾波值或通道起始偏移不會改變指紋，同時仍能防止切片更換或不相容降版；移除覆寫後於暖重啟時自動寫回型錄預設值。</li>
+<li><strong>引導式 <code>MappingChanged</code> 調校</strong>：兩階段拓撲維護掃描可偵測背板切片變更（<code>MappingChanged</code>），自動填入 <code>[[slaves.slots]]</code> 與候選 <code>v2</code> 指紋、保留相符插槽之既有覆寫設定，並對不符或自訂插槽提出 <code>ProcessDataIo</code> 審核項目。</li>
+<li><strong>HMI 量測範圍、濾波、面板絲印與就緒重啟橫幅</strong>：提供由伺服器描述子驅動之類比 <strong>Range</strong> 下拉選單（切換 <code>INT</code> 與 <code>UINT</code> PDO 家族時顯示整張切片確認提示）、<strong>Filter</strong> 輸入欄位、實體面板絲印標籤（<code>DI0..DI17</code>、<code>DO0..DO17</code>、<code>AI0..AI3</code>、<code>AO0..AO3</code>）、唯讀 <code>Channel Start</code>，以及於 <code>Ready</code> 狀態下顯示之 <strong>Restart &amp; Apply Saved Config</strong> 提示橫幅。</li>
+</ul>
 <h2 id="11420-版"><a class="header" href="#11420-版">1.14.20 版</a></h2>
 <p>1.14.20 版解決模組化 EtherCAT 耦合器（如鳴志 MOONS’ MET2-EC00）拓撲掃描後無法儲存設定之現場問題，導入映射指紋（Mapping Fingerprint）草稿自動採納機制，並於人機介面（HMI）依實體背板插槽順序精確呈現各切片通道。</p>
 <h3 id="複合閘道器映射指紋自動採納與設定儲存"><a class="header" href="#複合閘道器映射指紋自動採納與設定儲存">複合閘道器映射指紋自動採納與設定儲存</a></h3>
@@ -4790,8 +4805,10 @@ start-job            \ 啟動任務
 <li><code>ethercat/topology.json</code>：包含即時 EtherCAT 現場匯流排拓撲快照：
 <ul>
 <li><code>detectedModules</code>：記錄模組化複合式閘道器（如鳴志 MET2-EC00）透過 SDO <code>0xF050</code> 先行探索所偵測到的實體背板切片模組。</li>
+<li><code>alState</code> / <code>alStatusCode</code>：啟用後之 EtherCAT AL 狀態與 ESC 暫存器 <code>0x0134</code> 狀態碼（正常運作時為 <code>"OP"</code> 與 <code>"0x0000"</code>）。</li>
 <li><code>startupError</code>：若從站啟動失敗（<code>startupFailed: true</code>），此欄位直接提供底層 SDO 中止代碼或郵箱錯誤訊息（例如 <code>"slave 1 startup mailbox error: Failed to read entry count for PDO 0x1A01:00: Capability absent"</code>）。</li>
 <li><code>syncs</code>：包含同步管理器（Sync Manager）與 PDO 配置。</li>
+<li><em>各插槽執行期錯誤狀態（<code>&lt;slave&gt; .slave</code>）</em>：於鳴志 <code>MET2-EC00</code> 上，<code>slot_err.&lt;slot&gt;.&lt;slave&gt;</code> 會顯示各切片之 16 位元 <code>:01 Err</code> 錯誤字組；<code>MET2-AI04</code> 或 <code>MET2-AO04</code> 回報 <code>65535</code>（<code>0xFFFF</code>）代表該切片端子台缺少外部 DC 24V 現場電源。</li>
 </ul>
 </li>
 <li><code>logs/current/bnc-motion.jsonl</code>：包含 EtherCAT 拓撲掃描從站數量 (<code>slaveCount</code>)、結構化 <code>coeDiscoveryFailed</code> 與 <code>startupMailboxError</code> 錯誤事件，以及 WebSocket 連線健康指標。</li>
