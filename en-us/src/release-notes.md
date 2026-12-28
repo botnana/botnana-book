@@ -1,5 +1,22 @@
 # Release Notes
 
+## Version 1.14.21
+
+Version 1.14.21 completes hardware activation, scaled I/O capacity, per-slot fault telemetry, declarative `[[slaves.slots]]` configuration, and descriptor-driven HMI editing for MOONS' `MET2-EC00` modular EtherCAT couplers (digital and analog slices), verified live on a 5-slice rack (`MET2-DI16`, `MET2-DI16`, `MET2-DO16-N`, `MET2-AO04`, `MET2-AI04`).
+
+### MOONS' MET2-EC00 Hardware Activation & Post-Activation Diagnostics
+- **`PREOP -> OP` Activation**: Enables SM2/SM3 SyncManagers while preserving `PdoConfig="false"` layouts, downloads `0xF030` (configured module ident list) on couplers requiring it (gracefully skipping read-only `0x06090011` subindices when `0xF030:00` matches on `V1.2.3`), and provides read-only virtual `ain_enabled`/`aout_enabled` parity for analog channels.
+- **Post-Activation AL Status Evidence**: `ethercat/topology.json` now records non-blocking post-activation `alState` and `alStatusCode` (ESC register `0x0134`, `0x0000` when healthy in `OP`) alongside `startupError`.
+
+### Scaled Modular I/O Capacity & Per-Slot Error Telemetry
+- **Expanded Limits & Dynamic Word Packing**: Raises per-direction limits to `512` digital channels and `128` analog channels, `64` assigned PDOs and `640` PDO entries per slave, and `256 KiB` topology archive snapshots. `din_wd`/`dout_wd` and `ec-wdout!` scale dynamically using `max(2, ceil(len / 32))` words (up to 16 32-bit words per slave).
+- **Per-Slot `:01 Err` & Clamping**: Publishes physical slot error words as `slot_err.<slot>.<slave>`, derives `ec-ain-error` and `ec-ain-validity` from `MET2-AI04` `:01 Err` nibbles in both `INT` and `UINT` modes, and clamps `ec-aout!` writes to the active range with saturation.
+
+### Declarative `[[slaves.slots]]`, `MappingChanged`, & HMI Controls
+- **Declarative Slot Configuration & `v2` Fingerprints**: Stores per-slot configuration (`slot`, `ident`, sparse `channel_start`, `analog_modes`, and `filters`) in `motion.toml` with canonical `v2` mapping fingerprints that remain unchanged across range, filter, and offset edits while protecting against slice swaps or incompatible downgrades. Removing overrides resets hardware parameters to catalog defaults on warm boot.
+- **Guided `MappingChanged` Commissioning**: Two-phase maintenance scans detect backplane layout changes (`MappingChanged`), populate `[[slaves.slots]]` and candidate `v2` fingerprints, preserve matching slots' overrides, and surface `ProcessDataIo` reviews for mismatched or customized slots.
+- **HMI Range, Filter, Silkscreen & Ready Restart Banner**: Adds descriptor-driven analog **Range** dropdowns (with slice-wide confirmation when switching between `INT` and `UINT` PDO families), **Filter** inputs, physical faceplate silkscreen labels (`DI0..DI17`, `DO0..DO17`, `AI0..AI3`, `AO0..AO3`), read-only `Channel Start`, and a persistent **Restart & Apply Saved Config** banner in `Ready` state.
+
 ## Version 1.14.20
 
 Version 1.14.20 resolves modular EtherCAT gateway topology commissioning and configuration persistence issues, introduces automatic mapping fingerprint proposal adoption, and presents modular slice channels in physical backplane slot order in the HMI.

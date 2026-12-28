@@ -125,6 +125,8 @@
 * `metadata.json`：包含 Botnana Control 軟體版本、系統開機時間、`bnc-motion` 與 `bnc-hmi` 服務運行狀態及重啟次數。
 * `ethercat/topology.json`：包含即時 EtherCAT 現場匯流排拓撲快照：
   * `detectedModules`：記錄模組化複合式閘道器（如鳴志 MET2-EC00）透過 SDO `0xF050` 先行探索所偵測到的實體背板切片模組。
+  * `alState` / `alStatusCode`：啟用後之 EtherCAT AL 狀態與 ESC 暫存器 `0x0134` 狀態碼（正常運作時為 `"OP"` 與 `"0x0000"`）。
   * `startupError`：若從站啟動失敗（`startupFailed: true`），此欄位直接提供底層 SDO 中止代碼或郵箱錯誤訊息（例如 `"slave 1 startup mailbox error: Failed to read entry count for PDO 0x1A01:00: Capability absent"`）。
   * `syncs`：包含同步管理器（Sync Manager）與 PDO 配置。
+  * *各插槽執行期錯誤狀態（`<slave> .slave`）*：於鳴志 `MET2-EC00` 上，`slot_err.<slot>.<slave>` 會顯示各切片之 16 位元 `:01 Err` 錯誤字組；`MET2-AI04` 或 `MET2-AO04` 回報 `65535`（`0xFFFF`）代表該切片端子台缺少外部 DC 24V 現場電源。
 * `logs/current/bnc-motion.jsonl`：包含 EtherCAT 拓撲掃描從站數量 (`slaveCount`)、結構化 `coeDiscoveryFailed` 與 `startupMailboxError` 錯誤事件，以及 WebSocket 連線健康指標。

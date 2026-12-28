@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4ea9d3f3.js";
+            window.path_to_searchindex_js = "searchindex-ad7b3e6b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d45a6f4d.js"></script>
@@ -219,10 +219,11 @@
 <li>Over range</li>
 <li>Under range</li>
 </ul>
+<p>在鳴志 <code>MET2-AI04</code> 切片上，此狀態亦由該實體插槽之 <code>:01 Err</code> 錯誤字組即時計算（同時支援 <code>INT</code> 與 <code>UINT</code> 模式），包含外部 24V 電源缺失（<code>0xFFFF</code>）。</p>
 <h4 id="ec-ain-validity---ch-n----validity-"><a class="header" href="#ec-ain-validity---ch-n----validity-"><code>ec-ain-validity  ( ch n -- validity )</code></a></h4>
 <p>取得 EtherCAT 從站編號 <code>n</code>，第 <code>ch</code> 管道的類比輸入是否有效。</p>
 <p>BECKHOFF AI 模組有提供此一狀態，表示該管道資料有正確地被主站使用 EtherCAT PDO 讀取。
-原始資料 <code>0 = valid, 1 = invalid</code>，為避免字義上混淆，主站在取得資料時就進行反向的操作。</p>
+原始資料 <code>0 = valid, 1 = invalid</code>，為避免字義上混淆，主站在取得資料時就進行反向的操作。在鳴志 <code>MET2-AI04</code> 切片上，此有效狀態亦由插槽之 <code>:01 Err</code> 錯誤字組推導（通道發生錯誤時為 <code>0</code>）。</p>
 <h4 id="ec-aout--value-ch-n----"><a class="header" href="#ec-aout--value-ch-n----"><code>ec-aout! ( value ch n -- )</code></a></h4>
 <p>設定 EtherCAT 從站編號 <code>n</code>，第 <code>ch</code> 管道的類比輸出為 <code>value</code>。</p>
 <p>命令範例:</p>
@@ -253,6 +254,7 @@
 <pre><code>$11 1 2 ec-wdout!  \ 設定 EtherCAT 從站編號 2，第 1 與 5 管道的數位輸出。
 1   2 2 ec-wdout!  \ 設定 EtherCAT 從站編號 2，第 33 管道的數位輸出。
 </code></pre>
+<p>於模組化耦合器（如鳴志 <code>MET2-EC00</code>）上，字組 <code>index</code> 會依通道數動態擴展（<code>max(2, ceil(len / 32))</code>，最多支援 <code>16</code> 個字組 / <code>512</code> 個數位輸出），並自動跳過稀疏 <code>channel_start</code> 預留之空缺通道。</p>
 <h4 id="max-pwm-period---n----period-"><a class="header" href="#max-pwm-period---n----period-"><code>max-pwm-period@  ( n -- period )</code></a></h4>
 <p>取得 EtherCAT 從站編號 <code>n</code>， PWM 模組支援的最大周期時間 <code>period</code> [us]。</p>
 <h4 id="min-pwm-period---n----period-"><a class="header" href="#min-pwm-period---n----period-"><code>min-pwm-period@  ( n -- period )</code></a></h4>

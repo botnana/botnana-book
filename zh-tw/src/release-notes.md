@@ -1,5 +1,22 @@
 # 版本說明
 
+## 1.14.21 版
+
+1.14.21 版完成鳴志（MOONS'）`MET2-EC00` 模組化 EtherCAT 耦合器之硬體啟用流程、擴充型 I/O 容量、各插槽錯誤診斷遙測、宣告式 `[[slaves.slots]]` 設定與描述子驅動之 HMI 編輯功能，並已於 5 切片數位與類比混編實機機架（`MET2-DI16`、`MET2-DI16`、`MET2-DO16-N`、`MET2-AO04`、`MET2-AI04`）完成驗證。
+
+### MOONS' MET2-EC00 硬體啟用與啟用後診斷
+- **`PREOP -> OP` 硬體啟用**：保留 `PdoConfig="false"` 配置並正確啟用 SM2/SM3 同步管理器；於需要之耦合器下載 `0xF030`（設定模組清單），並於 `V1.2.3` 之 `0xF030:00` 已相符時安全略過唯讀子索引（`0x06090011`）；同時為類比通道提供唯讀虛擬 `ain_enabled`/`aout_enabled` 相容狀態。
+- **啟用後 AL 狀態證據**：`ethercat/topology.json` 新增非阻塞式啟用後 `alState` 與 `alStatusCode`（ESC 暫存器 `0x0134`，`OP` 正常狀態為 `0x0000`），與 `startupError` 並列呈現。
+
+### 擴充型模組化 I/O 容量與各插槽錯誤遙測
+- **容量上限與動態字組封裝**：每方向上限提升至 `512` 個數位通道與 `128` 個類比通道，每從站可指派 `64` 個 PDO 與 `640` 個 PDO 項目，拓撲診斷檔上限擴充至 `256 KiB`。`din_wd`/`dout_wd` 與 `ec-wdout!` 改採 `max(2, ceil(len / 32))` 動態配置（每從站最多 16 個 32 位元字組）。
+- **插槽 `:01 Err` 與輸出鉗位**：公開各實體插槽錯誤字組 `slot_err.<slot>.<slave>`，於 `INT` 與 `UINT` 模式下皆依 `MET2-AI04` 之 `:01 Err` 半位元組計算 `ec-ain-error` 與 `ec-ain-validity`，並對 `ec-aout!` 寫入值執行飽和鉗位保護。
+
+### 宣告式 `[[slaves.slots]]`、`MappingChanged` 與 HMI 控制項
+- **宣告式插槽設定與 `v2` 指紋**：於 `motion.toml` 儲存 `[[slaves.slots]]`（`slot`、`ident`、稀疏 `channel_start`、`analog_modes`、`filters`），搭配正規化 `v2` 映射指紋。修改量測範圍、濾波值或通道起始偏移不會改變指紋，同時仍能防止切片更換或不相容降版；移除覆寫後於暖重啟時自動寫回型錄預設值。
+- **引導式 `MappingChanged` 調校**：兩階段拓撲維護掃描可偵測背板切片變更（`MappingChanged`），自動填入 `[[slaves.slots]]` 與候選 `v2` 指紋、保留相符插槽之既有覆寫設定，並對不符或自訂插槽提出 `ProcessDataIo` 審核項目。
+- **HMI 量測範圍、濾波、面板絲印與就緒重啟橫幅**：提供由伺服器描述子驅動之類比 **Range** 下拉選單（切換 `INT` 與 `UINT` PDO 家族時顯示整張切片確認提示）、**Filter** 輸入欄位、實體面板絲印標籤（`DI0..DI17`、`DO0..DO17`、`AI0..AI3`、`AO0..AO3`）、唯讀 `Channel Start`，以及於 `Ready` 狀態下顯示之 **Restart & Apply Saved Config** 提示橫幅。
+
 ## 1.14.20 版
 
 1.14.20 版解決模組化 EtherCAT 耦合器（如鳴志 MOONS' MET2-EC00）拓撲掃描後無法儲存設定之現場問題，導入映射指紋（Mapping Fingerprint）草稿自動採納機制，並於人機介面（HMI）依實體背板插槽順序精確呈現各切片通道。

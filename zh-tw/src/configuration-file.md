@@ -11,7 +11,7 @@ Botnana Control 將持久的機台設定儲存在
 
 HMI 尚有草稿或正在進行拓撲維護時，請勿直接於後台編輯檔案。若經授權必須手動編輯，應先依現場維修程序停止控制器，並備份完整檔案。即使設定檔語法正確，內容錯誤仍可能使控制器無法啟動或造成非預期運動設定。
 
-儲存設定不會改變運作中的控制器。**Active controller** 會保留控制器成功啟動時選用的值，直到之後的受控啟動選用已儲存設定為止。一般 **Rescan EtherCAT** 會使用上次正常運作設定，不會使用剛儲存的值。
+儲存設定不會改變運作中的控制器。**Active controller** 會保留控制器成功啟動時選用的值，直到之後的受控啟動選用已儲存設定為止。一般 **Rescan EtherCAT** 會使用上次正常運作設定，不會使用剛儲存的值。當控制器處於 **Ready** 狀態並儲存需於 `PREOP` 生效的參數（例如模組化耦合器類比範圍或濾波設定）時，HMI 會持續顯示 **Restart & Apply Saved Config** 橫幅，供操作員確認並執行受控重啟套用。
 
 ### File 及 Server 區段
 
@@ -50,6 +50,9 @@ HMI 尚有草稿或正在進行拓撲維護時，請勿直接於後台編輯檔�
 | `vendor_id` | 預期的 EtherCAT 供應商識別碼，以十進位整數儲存。 |
 | `product_code` | 預期的 EtherCAT 產品代碼，以十進位整數儲存。 |
 | `wd_proc_data_enabled` | 設為 `true` 時啟用從站程序資料看門狗。 |
+| `is_compound_gateway` | 標記此從站為模組化背板耦合器，啟動時會依 `mapping_fingerprint` 驗證切片配置。 |
+| `mapping_fingerprint` | 預期的有序映射指紋（空 `slots` 舊設定使用 `v1`；有 `slots` 時使用 `v2`）。 |
+| `slots` | 模組化耦合器之選用宣告式背板切片清單，在 TOML 中寫成 `[[slaves.slots]]`。 |
 | `devices` | 產品專用通道及裝置設定；有內容時在 TOML 中寫成 `[[slaves.devices]]`。 |
 
 在內建 **Slave Configuration** 編輯器中，供應商 ID 及產品代碼永遠是唯讀。實體
@@ -59,6 +62,20 @@ HMI 尚有草稿或正在進行拓撲維護時，請勿直接於後台編輯檔�
 加速度、輪廓限制、I/O 選擇、編碼器設定或產品專用程序資料設定。只使用 **Slave
 Configuration** 對該裝置顯示的欄位，或遵循適用的產品試車說明；不要複製其他產品
 的裝置區塊。
+
+#### 模組化耦合器插槽區段（`[[slaves.slots]]`）
+
+針對支援的模組化耦合器（如鳴志 `MET2-EC00`），可於 `[[slaves.slots]]` 以由 1 起算之連續遞增順序列出各背板切片：
+
+| TOML 欄位 | 意義及限制 |
+|---|---|
+| `slot` | 從 1 起算的實體插槽編號（`1..=N`，連續遞增）。 |
+| `ident` | CoE `0xF050` 回報之非零 32 位元模組識別碼。 |
+| `channel_start` | 選用的 1-based 起始通道偏移（用於預留稀疏通道空間）；`0` 通道穿透切片請省略或設為 `null`。此欄位僅於 `motion.toml` 設定（HMI 唯讀）。 |
+| `analog_modes` | 選用的各通道類比模式名稱清單（例如 `"0-10V"`、`"-10-10V"`、`"4-20mA"`），可於 **Slave Configuration** 編輯。 |
+| `filters` | 選用的各組 `u8`（`0..=255`）硬體濾波數值，可於 **Slave Configuration** 編輯。 |
+
+修改 `analog_modes`、`filters` 或 `channel_start` 不會改變正規化 `v2` `mapping_fingerprint`；但新增、移除、更換或重新排列切片仍會在啟動時中止並要求重新調校。移除自訂模式或濾波覆寫後，暖重啟會自動將硬體參數重設回型錄預設值。
 
 ### Group 區段
 
