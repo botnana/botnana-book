@@ -1,5 +1,20 @@
 # Release Notes
 
+## Version 1.14.22
+
+Version 1.14.22 delivers failed-state EtherCAT bus discovery refresh, shortened post-OP bus stability verification with startup progress and early exit on confirmed topology mismatch, and opt-in per-module logical slave projection for MOONS' `MET2-EC00` compound gateways with split physical (`64`) vs. logical (`16`) slave capacity — preserving full `botnana-apis` compatibility.
+
+### MOONS' MET2-EC00 Per-Module Logical Slave Projection (`MCP-001`, `ADR-018`)
+- **Opt-In `slave_numbering = "per-module"`**: Projects a `MET2-EC00` coupler and each installed slice as unified sequential logical slave numbers while preserving default `"flat"` identity numbering when unset and keeping existing `botnana-apis` applications unchanged.
+- **Split Capacity & `v3` Fingerprints**: Separates runtime physical scan capacity (`64` slaves) from logical slave capacity (`16` slaves) and writes `v3` mapping fingerprints for `"per-module"` profiles. If downgraded to `1.14.21` or earlier, `v3` vs. `v2` mismatches fail closed at boot rather than mis-mapping I/O.
+- **Live `logical-slave-map` & Dual-Coordinate HMI**: Emits `logical-slave-map|<json>` over WebSocket (and embeds `logical_slave_map` in `MachineProfileSnapshot`), displays dual coordinates (`Slave N` / `ESC P`), correlates per-slot `slot_err`, and shows pre-activation verification reminders in the HMI.
+
+### Post-OP Stability Check & Startup Progress (`CSU-001`, `ADR-017`)
+- **5-Second OP Stability Verification**: Replaces the legacy post-OP wait with a 5-second EtherCAT bus stability check, emits structured startup progress stages, and exits early when a confirmed topology mismatch is detected so operators can enter topology maintenance promptly.
+
+### Failed-State Bus Discovery Refresh (`EBD-001`, `ADR-016`)
+- **Safe Refresh From `Failed` State**: Adds bounded **Refresh bus discovery** while the controller is `Failed` to observe current physical hardware without overwriting saved `motion.toml` settings.
+
 ## Version 1.14.21
 
 Version 1.14.21 completes hardware activation, scaled I/O capacity, per-slot fault telemetry, declarative `[[slaves.slots]]` configuration, and descriptor-driven HMI editing for MOONS' `MET2-EC00` modular EtherCAT couplers (digital and analog slices), verified live on a 5-slice rack (`MET2-DI16`, `MET2-DI16`, `MET2-DO16-N`, `MET2-AO04`, `MET2-AI04`).

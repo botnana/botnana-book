@@ -122,7 +122,7 @@ example command:
     $11 1 2 ec-wdout!  \ Set the digital output of EtherCAT slave numbers 2, 1 and 5.
     1   2 2 ec-wdout!  \ Set the digital output of EtherCAT slave number 2, channel 33.
 
-On modular couplers (such as MOONS' `MET2-EC00`), word `index` scales dynamically (`max(2, ceil(len / 32))`, up to `16` words for `512` digital outputs) and automatically skips unmapped sparse `channel_start` gaps.
+On modular couplers (such as MOONS' `MET2-EC00`), word `index` scales dynamically (`max(2, ceil(len / 32))`, up to `16` words for `512` digital outputs) and automatically skips unmapped sparse `channel_start` gaps. When `slave_numbering = "per-module"` is enabled, Forth I/O primitives address each projected slice using its unified logical slave number `n` with local `1..N` slice channels, keeping existing `botnana-apis` calls compatible.
 
 #### `max-pwm-period@  ( n -- period )`
 

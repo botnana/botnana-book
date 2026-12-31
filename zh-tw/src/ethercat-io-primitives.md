@@ -122,7 +122,7 @@ BECKHOFF AI 模組有提供此一狀態，表示該管道資料有正確地被�
     $11 1 2 ec-wdout!  \ 設定 EtherCAT 從站編號 2，第 1 與 5 管道的數位輸出。
     1   2 2 ec-wdout!  \ 設定 EtherCAT 從站編號 2，第 33 管道的數位輸出。
 
-於模組化耦合器（如鳴志 `MET2-EC00`）上，字組 `index` 會依通道數動態擴展（`max(2, ceil(len / 32))`，最多支援 `16` 個字組 / `512` 個數位輸出），並自動跳過稀疏 `channel_start` 預留之空缺通道。
+於模組化耦合器（如鳴志 `MET2-EC00`）上，字組 `index` 會依通道數動態擴展（`max(2, ceil(len / 32))`，最多支援 `16` 個字組 / `512` 個數位輸出），並自動跳過稀疏 `channel_start` 預留之空缺通道。啟用 `slave_numbering = "per-module"` 時，Forth I/O 原語會以統一的邏輯從站編號 `n` 搭配切片本地 `1..N` 通道定址，並維持既有 `botnana-apis` 呼叫相容。
 
 #### `max-pwm-period@  ( n -- period )`
 

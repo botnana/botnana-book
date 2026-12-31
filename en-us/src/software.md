@@ -7,17 +7,18 @@ Botnana controllers ship with Linux, a real-time operating system, and Mapacode'
 | Operating system | Linux distribution Debian Buster 4.19.232-rt104 |
 | Real-time System | Preempt RT + Xenomai 3.2.3 Mercury Core |
 | EtherCAT Master | BotnanaCAT 2.0.1 based on IgH EtherCAT master branch stable 1.5 commit c8a512ac0 |
-| Botnana Control | v1.14 (Latest release v1.14.21) |
+| Botnana Control | v1.14 (Latest release v1.14.22) |
 | Period | 2 ms (Configurable via configuration file) |
 | Controllable axes on BN-B3A-10S | 1–10 |
-| Supported EtherCAT slaves | 1–16 |
-| Runtime scan capacity | 16 EtherCAT slaves |
+| Supported logical EtherCAT slaves | 1–16 |
+| Runtime physical scan capacity | 64 EtherCAT slaves |
 
-The axis count, supported slave count, and runtime scan capacity are different
-limits. A BN-B3A-10S provides up to 10 motion axes and supports a topology of up
-to 16 EtherCAT slaves, including non-axis I/O and gateway devices. The runtime
-also scans at most 16 slaves; this implementation bound does not increase the
-published product capacity beyond 16.
+The axis count, logical slave capacity, and physical scan capacity are distinct
+limits. A BN-B3A-10S provides up to 10 motion axes and supports up to 16 logical
+EtherCAT slaves (including projected expansion slices when `slave_numbering =
+"per-module"` is enabled on modular couplers). Physical bus scanning supports up
+to 64 EtherCAT slaves to accommodate larger physical topologies and modular
+expansion racks without raising the logical slave tier limit beyond 16.
 
 ## Axis-Control Software
 

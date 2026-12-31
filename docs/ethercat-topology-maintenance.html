@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ad7b3e6b.js";
+            window.path_to_searchindex_js = "searchindex-b0ec87eb.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d45a6f4d.js"></script>
@@ -271,10 +271,13 @@ configuration</strong> 及 <strong>Reference only</strong>。</li>
 <tr><td>唯一裝置移動</td><td>依身分綁定的參照可能跟著移動，但仍須檢查和位置有關的假設。</td></tr>
 <tr><td>不同型號更換</td><td>裝置專用設定會清除，不會複製到不同硬體。</td></tr>
 <tr><td>無法區分的相同裝置</td><td>Botnana Control 不會猜測移動關係；無法配對的設定會保守地清除。</td></tr>
-<tr><td><code>MappingChanged</code>（模組化閘道器切片變更）</td><td>採用完整掃描會自動寫入 <code>[[slaves.slots]]</code> 與 <code>v2</code> <code>mapping_fingerprint</code>，保留相符插槽之既有覆寫設定，並在切片變更或含自訂參數時提出 <code>ProcessDataIo</code> 審核。</td></tr>
+<tr><td><code>MappingChanged</code>（模組化閘道器切片變更）</td><td>採用完整掃描會自動寫入 <code>[[slaves.slots]]</code> 與 <code>v2</code>（<code>"flat"</code>）或 <code>v3</code>（<code>"per-module"</code>）<code>mapping_fingerprint</code>，保留相符插槽之既有覆寫設定，並在切片變更或含自訂參數時提出 <code>ProcessDataIo</code> 審核。</td></tr>
 </tbody>
 </table>
 </div>
+<p>當模組化耦合器啟用 <code>slave_numbering = "per-module"</code> 時，HMI 會同步顯示雙座標
+（邏輯位置 <strong><code>Slave N</code></strong> 與實體位置 <strong><code>ESC P</code></strong>），並於儲存啟動前顯示啟用確認
+提醒。</p>
 <p>不要只為了讓儲存按鈕可用而接受清除或預設值。如果影響不是預定結果，請取消、
 修正硬體或計畫後重新掃描，或取消並捨棄草稿。</p>
 <p>移除最後一個從站可以產生零資料列的有效提案。空的已儲存從站清單會被視為尚未

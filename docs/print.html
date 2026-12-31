@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ad7b3e6b.js";
+            window.path_to_searchindex_js = "searchindex-b0ec87eb.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d45a6f4d.js"></script>
@@ -179,11 +179,11 @@
                         <h1 id="botnana-control"><a class="header" href="#botnana-control">Botnana Control</a></h1>
 <div style="text-align: right">
 <h2 id="the-official-user-manual"><a class="header" href="#the-official-user-manual">The Official User Manual</a></h2>
-<h3 id="version-11421"><a class="header" href="#version-11421">Version 1.14.21</a></h3>
-<h4 id="document-revision-13文件修訂-13"><a class="header" href="#document-revision-13文件修訂-13">Document Revision 13（文件修訂 13）</a></h4>
+<h3 id="version-11422"><a class="header" href="#version-11422">Version 1.14.22</a></h3>
+<h4 id="document-revision-14文件修訂-14"><a class="header" href="#document-revision-14文件修訂-14">Document Revision 14（文件修訂 14）</a></h4>
 <p>Author: Sirius Wu</p>
 <p>Copyright © 2025 Mapacode Inc. All rights reserved.</p>
-<p>December 27, 2026</p>
+<p>December 31, 2026</p>
 </div>
 
 <div style="break-before: page; page-break-before: always;"></div>
@@ -268,17 +268,18 @@
 <tr><td>Operating system</td><td>Linux distribution Debian Buster 4.19.232-rt104</td></tr>
 <tr><td>Real-time System</td><td>Preempt RT + Xenomai 3.2.3 Mercury Core</td></tr>
 <tr><td>EtherCAT Master</td><td>BotnanaCAT 2.0.1 based on IgH EtherCAT master branch stable 1.5 commit c8a512ac0</td></tr>
-<tr><td>Botnana Control</td><td>v1.14 (最新發布版本 v1.14.21)</td></tr>
+<tr><td>Botnana Control</td><td>v1.14 (最新發布版本 v1.14.22)</td></tr>
 <tr><td>Period</td><td>2 ms (可於設定檔調整)</td></tr>
 <tr><td>BN-B3A-10S 可控軸數</td><td>1–10</td></tr>
-<tr><td>支援 EtherCAT 從站數</td><td>1–16</td></tr>
-<tr><td>執行期掃描容量</td><td>16 個 EtherCAT 從站</td></tr>
+<tr><td>支援邏輯 EtherCAT 從站數</td><td>1–16</td></tr>
+<tr><td>執行期實體掃描容量</td><td>64 個 EtherCAT 從站</td></tr>
 </tbody>
 </table>
 </div>
-<p>可控軸數、支援從站數與執行期掃描容量是不同限制。BN-B3A-10S 最多提供 10 個運動軸，
-並支援最多 16 個 EtherCAT 從站的拓撲，其中可包含非軸類 I/O 及閘道裝置。執行期同樣
-最多掃描 16 個從站；此實作界限不會把產品公布容量提高至 16 個以上。</p>
+<p>可控軸數、邏輯從站容量與實體掃描容量是不同限制。BN-B3A-10S 最多提供 10 個運動軸，
+並支援最多 16 個邏輯 EtherCAT 從站（包含於模組化耦合器啟用 <code>slave_numbering = "per-module"</code> 時投影之擴充切片）。執行期實體匯流排掃描容量上限為 64 個 EtherCAT
+從站，以容納較大的實體拓撲與模組化背板機架，但不會將邏輯從站授權容量上限提高至
+16 個以上。</p>
 <h2 id="軸控軟體"><a class="header" href="#軸控軟體">軸控軟體</a></h2>
 <p>所有等級的 Botnana Control 都支援以下規格：</p>
 <ul>
@@ -634,7 +635,7 @@ Topology</strong> 顯示 <strong>Controller unavailable</strong> 時，請使用
 </thead>
 <tbody>
 <tr><td>控制器已就緒且可使用 <strong>Rescan EtherCAT</strong></td><td>執行一般重新掃描。</td></tr>
-<tr><td>生命週期為 <strong>failed</strong>、<strong>Details</strong> 內的標題為 <strong>Controller unavailable</strong>，且可使用 <strong>Start controller</strong></td><td>檢查已儲存設定，再啟動控制器。命令列也可能顯示 Last working settings 啟動嘗試失敗。</td></tr>
+<tr><td>生命週期為 <strong>failed</strong>、<strong>Details</strong> 內的標題為 <strong>Controller unavailable</strong>，且可使用 <strong>Start controller</strong></td><td>檢查已儲存設定，必要時可先使用 <strong>Refresh bus discovery</strong> 在不變更 <code>motion.toml</code> 的前提下重新檢視硬體，再啟動控制器。命令列也可能顯示 Last working settings 啟動嘗試失敗。</td></tr>
 <tr><td>因設定有未儲存變更而無法使用 <strong>Start controller</strong></td><td>儲存預定的變更或將其捨棄，然後重新檢查已儲存設定。</td></tr>
 <tr><td>控制器啟動（包括初始開機）正在重試拓撲驗證，且命令列提供 <strong>Stop waiting</strong></td><td>繼續等待，或停止已無助益的拓撲等待。不必開啟 <strong>Details</strong> 即可找到此操作。</td></tr>
 <tr><td>啟動進行中，但沒有 <strong>Stop waiting</strong></td><td>等待成功或失敗；不要送出另一項要求。初始啟動可能尚未到達可停止的拓撲重試閘門，或目前階段已不再允許停止。</td></tr>
@@ -652,7 +653,8 @@ Topology</strong> 顯示 <strong>Controller unavailable</strong> 時，請使用
 <li>選擇 <strong>Rescan EtherCAT</strong>。</li>
 <li>觀察畫面顯示的啟動階段及拓撲重試倒數。拓撲重試期間，<strong>Detected slaves</strong>
 會在每次完成完整實體掃描後更新，因此可以立即看見新增、移除、更換或重新排序
-的從站。</li>
+的從站。若確認拓撲不符，控制器會提前結束等待而非持續重試。進入 <code>OP</code> 狀態後，
+控制器會執行 5 秒啟動後匯流排穩定度檢查，通過後才回報 <strong>Ready</strong>。</li>
 <li>將 <strong>Detected slaves</strong> 和預定的實體串列逐一比較。顯示變更後的掃描結果不代表
 已儲存或採用該拓撲。</li>
 <li>如果出現 <strong>Stop waiting</strong>，而且繼續重試已無助益，請依照
@@ -889,10 +891,13 @@ configuration</strong> 及 <strong>Reference only</strong>。</li>
 <tr><td>唯一裝置移動</td><td>依身分綁定的參照可能跟著移動，但仍須檢查和位置有關的假設。</td></tr>
 <tr><td>不同型號更換</td><td>裝置專用設定會清除，不會複製到不同硬體。</td></tr>
 <tr><td>無法區分的相同裝置</td><td>Botnana Control 不會猜測移動關係；無法配對的設定會保守地清除。</td></tr>
-<tr><td><code>MappingChanged</code>（模組化閘道器切片變更）</td><td>採用完整掃描會自動寫入 <code>[[slaves.slots]]</code> 與 <code>v2</code> <code>mapping_fingerprint</code>，保留相符插槽之既有覆寫設定，並在切片變更或含自訂參數時提出 <code>ProcessDataIo</code> 審核。</td></tr>
+<tr><td><code>MappingChanged</code>（模組化閘道器切片變更）</td><td>採用完整掃描會自動寫入 <code>[[slaves.slots]]</code> 與 <code>v2</code>（<code>"flat"</code>）或 <code>v3</code>（<code>"per-module"</code>）<code>mapping_fingerprint</code>，保留相符插槽之既有覆寫設定，並在切片變更或含自訂參數時提出 <code>ProcessDataIo</code> 審核。</td></tr>
 </tbody>
 </table>
 </div>
+<p>當模組化耦合器啟用 <code>slave_numbering = "per-module"</code> 時，HMI 會同步顯示雙座標
+（邏輯位置 <strong><code>Slave N</code></strong> 與實體位置 <strong><code>ESC P</code></strong>），並於儲存啟動前顯示啟用確認
+提醒。</p>
 <p>不要只為了讓儲存按鈕可用而接受清除或預設值。如果影響不是預定結果，請取消、
 修正硬體或計畫後重新掃描，或取消並捨棄草稿。</p>
 <p>移除最後一個從站可以產生零資料列的有效提案。空的已儲存從站清單會被視為尚未
@@ -998,7 +1003,8 @@ waiting</strong> 並加以確認，該次嘗試會取消、內部檢查工作階
 <tr><td><code>product_code</code></td><td>預期的 EtherCAT 產品代碼，以十進位整數儲存。</td></tr>
 <tr><td><code>wd_proc_data_enabled</code></td><td>設為 <code>true</code> 時啟用從站程序資料看門狗。</td></tr>
 <tr><td><code>is_compound_gateway</code></td><td>標記此從站為模組化背板耦合器，啟動時會依 <code>mapping_fingerprint</code> 驗證切片配置。</td></tr>
-<tr><td><code>mapping_fingerprint</code></td><td>預期的有序映射指紋（空 <code>slots</code> 舊設定使用 <code>v1</code>；有 <code>slots</code> 時使用 <code>v2</code>）。</td></tr>
+<tr><td><code>slave_numbering</code></td><td>支援之模組化耦合器的選用編號原則：<code>"flat"</code>（預設，未設定時省略）或 <code>"per-module"</code>（將各切片投影為獨立邏輯從站編號，無須修改既有 <code>botnana-apis</code>）。</td></tr>
+<tr><td><code>mapping_fingerprint</code></td><td>預期的有序映射指紋（空 <code>slots</code> 舊設定使用 <code>v1</code>；含 <code>slots</code> 之 <code>"flat"</code> 設定使用 <code>v2</code>；<code>"per-module"</code> 設定使用 <code>v3</code>）。</td></tr>
 <tr><td><code>slots</code></td><td>模組化耦合器之選用宣告式背板切片清單，在 TOML 中寫成 <code>[[slaves.slots]]</code>。</td></tr>
 <tr><td><code>devices</code></td><td>產品專用通道及裝置設定；有內容時在 TOML 中寫成 <code>[[slaves.devices]]</code>。</td></tr>
 </tbody>
@@ -1026,7 +1032,15 @@ Configuration</strong> 對該裝置顯示的欄位，或遵循適用的產品試
 </tbody>
 </table>
 </div>
-<p>修改 <code>analog_modes</code>、<code>filters</code> 或 <code>channel_start</code> 不會改變正規化 <code>v2</code> <code>mapping_fingerprint</code>；但新增、移除、更換或重新排列切片仍會在啟動時中止並要求重新調校。移除自訂模式或濾波覆寫後，暖重啟會自動將硬體參數重設回型錄預設值。</p>
+<p>修改 <code>analog_modes</code>、<code>filters</code> 或 <code>channel_start</code> 不會改變正規化 <code>v2</code> 或 <code>v3</code>
+<code>mapping_fingerprint</code>；但新增、移除、更換或重新排列切片仍會在啟動時中止並要求重新
+調校。移除自訂模式或濾波覆寫後，暖重啟會自動將硬體參數重設回型錄預設值。</p>
+<blockquote>
+<p><strong>備份與降版安全（<code>v3</code> 與 <code>v2</code>）</strong>：將模組化耦合器切換至 <code>slave_numbering = "per-module"</code> 前，建議先透過 HMI 的 <strong>Download configuration</strong> 匯出備份。
+<code>"per-module"</code> 模式儲存之設定檔會寫入 <code>v3</code> <code>mapping_fingerprint</code>；若後續降版至
+<code>1.14.21</code> 或更早版本（僅計算 <code>v2</code>），啟動時會主動中止以避免誤將 I/O 對應至
+<code>flat</code> 從站編號。請還原先前備份或重新以 <code>flat</code> 模式核准拓撲以復原。</p>
+</blockquote>
 <h3 id="group-區段"><a class="header" href="#group-區段">Group 區段</a></h3>
 <p>每個 <code>[[group]]</code> 項目定義一個協同運作的軸組。</p>
 <div class="table-wrapper">
@@ -2923,7 +2937,7 @@ deploy pp-test ;deploy       \ 在 Background Task 執行 pp-test
 <pre><code>$11 1 2 ec-wdout!  \ 設定 EtherCAT 從站編號 2，第 1 與 5 管道的數位輸出。
 1   2 2 ec-wdout!  \ 設定 EtherCAT 從站編號 2，第 33 管道的數位輸出。
 </code></pre>
-<p>於模組化耦合器（如鳴志 <code>MET2-EC00</code>）上，字組 <code>index</code> 會依通道數動態擴展（<code>max(2, ceil(len / 32))</code>，最多支援 <code>16</code> 個字組 / <code>512</code> 個數位輸出），並自動跳過稀疏 <code>channel_start</code> 預留之空缺通道。</p>
+<p>於模組化耦合器（如鳴志 <code>MET2-EC00</code>）上，字組 <code>index</code> 會依通道數動態擴展（<code>max(2, ceil(len / 32))</code>，最多支援 <code>16</code> 個字組 / <code>512</code> 個數位輸出），並自動跳過稀疏 <code>channel_start</code> 預留之空缺通道。啟用 <code>slave_numbering = "per-module"</code> 時，Forth I/O 原語會以統一的邏輯從站編號 <code>n</code> 搭配切片本地 <code>1..N</code> 通道定址，並維持既有 <code>botnana-apis</code> 呼叫相容。</p>
 <h4 id="max-pwm-period---n----period-"><a class="header" href="#max-pwm-period---n----period-"><code>max-pwm-period@  ( n -- period )</code></a></h4>
 <p>取得 EtherCAT 從站編號 <code>n</code>， PWM 模組支援的最大周期時間 <code>period</code> [us]。</p>
 <h4 id="min-pwm-period---n----period-"><a class="header" href="#min-pwm-period---n----period-"><code>min-pwm-period@  ( n -- period )</code></a></h4>
@@ -4266,6 +4280,22 @@ repeat
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="版本說明"><a class="header" href="#版本說明">版本說明</a></h1>
+<h2 id="11422-版"><a class="header" href="#11422-版">1.14.22 版</a></h2>
+<p>1.14.22 版提供 <code>Failed</code> 狀態下之 EtherCAT 匯流排重新掃描、啟動後 5 秒 OP 穩定度驗證與拓撲不符提前結束機制，以及鳴志（MOONS’）<code>MET2-EC00</code> 複合式閘道器之選用逐模組邏輯從站投影與實體（<code>64</code>）／邏輯（<code>16</code>）從站容量分離，並維持既有 <code>botnana-apis</code> 完全相容。</p>
+<h3 id="moons-met2-ec00-逐模組邏輯從站投影mcp-001adr-018"><a class="header" href="#moons-met2-ec00-逐模組邏輯從站投影mcp-001adr-018">MOONS’ MET2-EC00 逐模組邏輯從站投影（<code>MCP-001</code>、<code>ADR-018</code>）</a></h3>
+<ul>
+<li><strong>選用 <code>slave_numbering = "per-module"</code></strong>：將 <code>MET2-EC00</code> 耦合器與各擴充切片投影為統一連續的邏輯從站編號；未啟用時維持預設 <code>"flat"</code> 編號，既有已編譯之 <code>botnana-apis</code> 應用程式無須修改。</li>
+<li><strong>容量分離與 <code>v3</code> 映射指紋</strong>：將執行期實體掃描容量（<code>64</code> 個從站）與邏輯從站容量（<code>16</code> 個從站）分離，並對 <code>"per-module"</code> 設定寫入 <code>v3</code> 映射指紋。若降版至 <code>1.14.21</code> 或更早版本，<code>v3</code> 與 <code>v2</code> 不符時會主動攔截啟動以避免誤對從站。</li>
+<li><strong>即時 <code>logical-slave-map</code> 與雙座標 HMI</strong>：WebSocket 連線即時推送 <code>logical-slave-map|&lt;json&gt;</code>（並內嵌於 <code>MachineProfileSnapshot</code>），HMI 顯示雙座標（<code>Slave N</code> / <code>ESC P</code>）、對應各插槽 <code>slot_err</code> 狀態，並於啟用前提供確認提醒。</li>
+</ul>
+<h3 id="啟動後-op-穩定度檢查與啟動進度csu-001adr-017"><a class="header" href="#啟動後-op-穩定度檢查與啟動進度csu-001adr-017">啟動後 OP 穩定度檢查與啟動進度（<code>CSU-001</code>、<code>ADR-017</code>）</a></h3>
+<ul>
+<li><strong>5 秒 OP 穩定度驗證</strong>：以 5 秒 EtherCAT 匯流排穩定度檢查取代舊有啟動後等待，回報結構化啟動進度階段，並於確認拓撲不符時提前結束等待以便盡快進入拓撲維護。</li>
+</ul>
+<h3 id="failed-狀態匯流排重新掃描ebd-001adr-016"><a class="header" href="#failed-狀態匯流排重新掃描ebd-001adr-016">Failed 狀態匯流排重新掃描（<code>EBD-001</code>、<code>ADR-016</code>）</a></h3>
+<ul>
+<li><strong>不改動設定檔的安全重新整理</strong>：於控制器處於 <code>Failed</code> 狀態時提供受控之 <strong>Refresh bus discovery</strong>，可在不覆寫已儲存 <code>motion.toml</code> 的前提下檢視目前連接的實體硬體。</li>
+</ul>
 <h2 id="11421-版"><a class="header" href="#11421-版">1.14.21 版</a></h2>
 <p>1.14.21 版完成鳴志（MOONS’）<code>MET2-EC00</code> 模組化 EtherCAT 耦合器之硬體啟用流程、擴充型 I/O 容量、各插槽錯誤診斷遙測、宣告式 <code>[[slaves.slots]]</code> 設定與描述子驅動之 HMI 編輯功能，並已於 5 切片數位與類比混編實機機架（<code>MET2-DI16</code>、<code>MET2-DI16</code>、<code>MET2-DO16-N</code>、<code>MET2-AO04</code>、<code>MET2-AI04</code>）完成驗證。</p>
 <h3 id="moons-met2-ec00-硬體啟用與啟用後診斷"><a class="header" href="#moons-met2-ec00-硬體啟用與啟用後診斷">MOONS’ MET2-EC00 硬體啟用與啟用後診斷</a></h3>
@@ -4809,6 +4839,7 @@ start-job            \ 啟動任務
 <li><code>startupError</code>：若從站啟動失敗（<code>startupFailed: true</code>），此欄位直接提供底層 SDO 中止代碼或郵箱錯誤訊息（例如 <code>"slave 1 startup mailbox error: Failed to read entry count for PDO 0x1A01:00: Capability absent"</code>）。</li>
 <li><code>syncs</code>：包含同步管理器（Sync Manager）與 PDO 配置。</li>
 <li><em>各插槽執行期錯誤狀態（<code>&lt;slave&gt; .slave</code>）</em>：於鳴志 <code>MET2-EC00</code> 上，<code>slot_err.&lt;slot&gt;.&lt;slave&gt;</code> 會顯示各切片之 16 位元 <code>:01 Err</code> 錯誤字組；<code>MET2-AI04</code> 或 <code>MET2-AO04</code> 回報 <code>65535</code>（<code>0xFFFF</code>）代表該切片端子台缺少外部 DC 24V 現場電源。</li>
+<li><em>邏輯從站投影（<code>logical-slave-map</code>）</em>：啟用 <code>slave_numbering = "per-module"</code> 時，可透過 WebSocket <code>logical-slave-map</code> 訊息（或 <code>machine-profile-snapshot.logical_slave_map</code>）對照邏輯編號 <code>Slave N</code>、實體位置 <code>ESC P</code> 與插槽編號。若將 <code>v3</code> <code>"per-module"</code> 設定檔降版至 <code>1.14.21</code> 或更早版本而導致啟動時映射指紋不符，請還原切換前備份之 <code>motion.toml</code>，或重新以 <code>flat</code> 模式核准拓撲。</li>
 </ul>
 </li>
 <li><code>logs/current/bnc-motion.jsonl</code>：包含 EtherCAT 拓撲掃描從站數量 (<code>slaveCount</code>)、結構化 <code>coeDiscoveryFailed</code> 與 <code>startupMailboxError</code> 錯誤事件，以及 WebSocket 連線健康指標。</li>
