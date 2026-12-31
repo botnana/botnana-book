@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ad7b3e6b.js";
+            window.path_to_searchindex_js = "searchindex-b0ec87eb.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d45a6f4d.js"></script>
@@ -176,6 +176,22 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="版本說明"><a class="header" href="#版本說明">版本說明</a></h1>
+<h2 id="11422-版"><a class="header" href="#11422-版">1.14.22 版</a></h2>
+<p>1.14.22 版提供 <code>Failed</code> 狀態下之 EtherCAT 匯流排重新掃描、啟動後 5 秒 OP 穩定度驗證與拓撲不符提前結束機制，以及鳴志（MOONS’）<code>MET2-EC00</code> 複合式閘道器之選用逐模組邏輯從站投影與實體（<code>64</code>）／邏輯（<code>16</code>）從站容量分離，並維持既有 <code>botnana-apis</code> 完全相容。</p>
+<h3 id="moons-met2-ec00-逐模組邏輯從站投影mcp-001adr-018"><a class="header" href="#moons-met2-ec00-逐模組邏輯從站投影mcp-001adr-018">MOONS’ MET2-EC00 逐模組邏輯從站投影（<code>MCP-001</code>、<code>ADR-018</code>）</a></h3>
+<ul>
+<li><strong>選用 <code>slave_numbering = "per-module"</code></strong>：將 <code>MET2-EC00</code> 耦合器與各擴充切片投影為統一連續的邏輯從站編號；未啟用時維持預設 <code>"flat"</code> 編號，既有已編譯之 <code>botnana-apis</code> 應用程式無須修改。</li>
+<li><strong>容量分離與 <code>v3</code> 映射指紋</strong>：將執行期實體掃描容量（<code>64</code> 個從站）與邏輯從站容量（<code>16</code> 個從站）分離，並對 <code>"per-module"</code> 設定寫入 <code>v3</code> 映射指紋。若降版至 <code>1.14.21</code> 或更早版本，<code>v3</code> 與 <code>v2</code> 不符時會主動攔截啟動以避免誤對從站。</li>
+<li><strong>即時 <code>logical-slave-map</code> 與雙座標 HMI</strong>：WebSocket 連線即時推送 <code>logical-slave-map|&lt;json&gt;</code>（並內嵌於 <code>MachineProfileSnapshot</code>），HMI 顯示雙座標（<code>Slave N</code> / <code>ESC P</code>）、對應各插槽 <code>slot_err</code> 狀態，並於啟用前提供確認提醒。</li>
+</ul>
+<h3 id="啟動後-op-穩定度檢查與啟動進度csu-001adr-017"><a class="header" href="#啟動後-op-穩定度檢查與啟動進度csu-001adr-017">啟動後 OP 穩定度檢查與啟動進度（<code>CSU-001</code>、<code>ADR-017</code>）</a></h3>
+<ul>
+<li><strong>5 秒 OP 穩定度驗證</strong>：以 5 秒 EtherCAT 匯流排穩定度檢查取代舊有啟動後等待，回報結構化啟動進度階段，並於確認拓撲不符時提前結束等待以便盡快進入拓撲維護。</li>
+</ul>
+<h3 id="failed-狀態匯流排重新掃描ebd-001adr-016"><a class="header" href="#failed-狀態匯流排重新掃描ebd-001adr-016">Failed 狀態匯流排重新掃描（<code>EBD-001</code>、<code>ADR-016</code>）</a></h3>
+<ul>
+<li><strong>不改動設定檔的安全重新整理</strong>：於控制器處於 <code>Failed</code> 狀態時提供受控之 <strong>Refresh bus discovery</strong>，可在不覆寫已儲存 <code>motion.toml</code> 的前提下檢視目前連接的實體硬體。</li>
+</ul>
 <h2 id="11421-版"><a class="header" href="#11421-版">1.14.21 版</a></h2>
 <p>1.14.21 版完成鳴志（MOONS’）<code>MET2-EC00</code> 模組化 EtherCAT 耦合器之硬體啟用流程、擴充型 I/O 容量、各插槽錯誤診斷遙測、宣告式 <code>[[slaves.slots]]</code> 設定與描述子驅動之 HMI 編輯功能，並已於 5 切片數位與類比混編實機機架（<code>MET2-DI16</code>、<code>MET2-DI16</code>、<code>MET2-DO16-N</code>、<code>MET2-AO04</code>、<code>MET2-AI04</code>）完成驗證。</p>
 <h3 id="moons-met2-ec00-硬體啟用與啟用後診斷"><a class="header" href="#moons-met2-ec00-硬體啟用與啟用後診斷">MOONS’ MET2-EC00 硬體啟用與啟用後診斷</a></h3>

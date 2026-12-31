@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ad7b3e6b.js";
+            window.path_to_searchindex_js = "searchindex-b0ec87eb.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d45a6f4d.js"></script>
@@ -233,7 +233,8 @@
 <tr><td><code>product_code</code></td><td>預期的 EtherCAT 產品代碼，以十進位整數儲存。</td></tr>
 <tr><td><code>wd_proc_data_enabled</code></td><td>設為 <code>true</code> 時啟用從站程序資料看門狗。</td></tr>
 <tr><td><code>is_compound_gateway</code></td><td>標記此從站為模組化背板耦合器，啟動時會依 <code>mapping_fingerprint</code> 驗證切片配置。</td></tr>
-<tr><td><code>mapping_fingerprint</code></td><td>預期的有序映射指紋（空 <code>slots</code> 舊設定使用 <code>v1</code>；有 <code>slots</code> 時使用 <code>v2</code>）。</td></tr>
+<tr><td><code>slave_numbering</code></td><td>支援之模組化耦合器的選用編號原則：<code>"flat"</code>（預設，未設定時省略）或 <code>"per-module"</code>（將各切片投影為獨立邏輯從站編號，無須修改既有 <code>botnana-apis</code>）。</td></tr>
+<tr><td><code>mapping_fingerprint</code></td><td>預期的有序映射指紋（空 <code>slots</code> 舊設定使用 <code>v1</code>；含 <code>slots</code> 之 <code>"flat"</code> 設定使用 <code>v2</code>；<code>"per-module"</code> 設定使用 <code>v3</code>）。</td></tr>
 <tr><td><code>slots</code></td><td>模組化耦合器之選用宣告式背板切片清單，在 TOML 中寫成 <code>[[slaves.slots]]</code>。</td></tr>
 <tr><td><code>devices</code></td><td>產品專用通道及裝置設定；有內容時在 TOML 中寫成 <code>[[slaves.devices]]</code>。</td></tr>
 </tbody>
@@ -261,7 +262,15 @@ Configuration</strong> 對該裝置顯示的欄位，或遵循適用的產品試
 </tbody>
 </table>
 </div>
-<p>修改 <code>analog_modes</code>、<code>filters</code> 或 <code>channel_start</code> 不會改變正規化 <code>v2</code> <code>mapping_fingerprint</code>；但新增、移除、更換或重新排列切片仍會在啟動時中止並要求重新調校。移除自訂模式或濾波覆寫後，暖重啟會自動將硬體參數重設回型錄預設值。</p>
+<p>修改 <code>analog_modes</code>、<code>filters</code> 或 <code>channel_start</code> 不會改變正規化 <code>v2</code> 或 <code>v3</code>
+<code>mapping_fingerprint</code>；但新增、移除、更換或重新排列切片仍會在啟動時中止並要求重新
+調校。移除自訂模式或濾波覆寫後，暖重啟會自動將硬體參數重設回型錄預設值。</p>
+<blockquote>
+<p><strong>備份與降版安全（<code>v3</code> 與 <code>v2</code>）</strong>：將模組化耦合器切換至 <code>slave_numbering = "per-module"</code> 前，建議先透過 HMI 的 <strong>Download configuration</strong> 匯出備份。
+<code>"per-module"</code> 模式儲存之設定檔會寫入 <code>v3</code> <code>mapping_fingerprint</code>；若後續降版至
+<code>1.14.21</code> 或更早版本（僅計算 <code>v2</code>），啟動時會主動中止以避免誤將 I/O 對應至
+<code>flat</code> 從站編號。請還原先前備份或重新以 <code>flat</code> 模式核准拓撲以復原。</p>
+</blockquote>
 <h3 id="group-區段"><a class="header" href="#group-區段">Group 區段</a></h3>
 <p>每個 <code>[[group]]</code> 項目定義一個協同運作的軸組。</p>
 <div class="table-wrapper">

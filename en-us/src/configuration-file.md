@@ -64,7 +64,8 @@ Each saved EtherCAT slave is represented by `[[slaves]]`.
 | `product_code` | Expected EtherCAT product code, stored as a decimal integer. |
 | `wd_proc_data_enabled` | Enables the slave process-data watchdog when `true`. |
 | `is_compound_gateway` | Marks a modular backplane coupler whose slice layout is verified by `mapping_fingerprint`. |
-| `mapping_fingerprint` | Expected ordered mapping hash (`v1` for legacy empty-`slots` profiles; `v2` when `slots` is populated). |
+| `slave_numbering` | Optional numbering policy for supported modular couplers: `"flat"` (default, omitted when unset) or `"per-module"` (projects each slice as its own logical slave without changing `botnana-apis`). |
+| `mapping_fingerprint` | Expected ordered mapping hash (`v1` for legacy empty-`slots` profiles; `v2` for `"flat"` profiles with `slots`; `v3` for `"per-module"` profiles). |
 | `slots` | Optional declarative backplane slice list for modular couplers, written as `[[slaves.slots]]`. |
 | `devices` | Product-specific channel and device configuration. In TOML, populated entries are written as `[[slaves.devices]]`. |
 
@@ -94,9 +95,18 @@ backplane slice may be declared in contiguous ascending order under
 | `filters` | Optional per-bank `u8` (`0..=255`) hardware filter values. Editable in **Slave Configuration**. |
 
 Changing `analog_modes`, `filters`, or `channel_start` does not alter the
-canonical `v2` `mapping_fingerprint`; adding, removing, swapping, or reordering
-slices still fails closed at boot until re-commissioned. Removing custom mode or
-filter overrides resets hardware parameters to catalog defaults on warm boot.
+canonical `v2` or `v3` `mapping_fingerprint`; adding, removing, swapping, or
+reordering slices still fails closed at boot until re-commissioned. Removing
+custom mode or filter overrides resets hardware parameters to catalog defaults
+on warm boot.
+
+> **Backup & Downgrade Safety (`v3` vs. `v2`)**: Export a backup via
+> **Download configuration** before switching a modular coupler to
+> `slave_numbering = "per-module"`. Profiles saved in `"per-module"` mode write
+> a `v3` `mapping_fingerprint`; if downgraded to `1.14.21` or earlier (which
+> computes `v2`), boot intentionally fails closed rather than mis-mapping I/O
+> to flat slave numbers. Restore the backup or re-approve flat topology to
+> recover.
 
 ### Group Sections
 

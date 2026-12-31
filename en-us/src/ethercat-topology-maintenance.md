@@ -121,7 +121,12 @@ Typical consequences include:
 | Unique move | Identity-bound references may move, but position-dependent assumptions still require review. |
 | Unlike replacement | Device-specific settings are cleared rather than copied to different hardware. |
 | Ambiguous identical devices | Botnana Control does not guess a move; unmatched settings are conservatively cleared. |
-| `MappingChanged` (Modular gateway slice change) | Adopting a complete scan populates `[[slaves.slots]]` and a `v2` `mapping_fingerprint`, preserves matching slots' overrides, and raises a `ProcessDataIo` review when slices differ or carry custom settings. |
+| `MappingChanged` (Modular gateway slice change) | Adopting a complete scan populates `[[slaves.slots]]` and a `v2` (`"flat"`) or `v3` (`"per-module"`) `mapping_fingerprint`, preserves matching slots' overrides, and raises a `ProcessDataIo` review when slices differ or carry custom settings. |
+
+When `slave_numbering = "per-module"` is active on a modular coupler, the HMI
+displays dual coordinates (**`Slave N`** logical position alongside **`ESC P`**
+physical position) and surfaces pre-activation verification reminders before
+saving and starting.
 
 Do not accept a cleared or default value merely to enable saving. If a
 consequence is not intended, cancel, correct the hardware or plan, scan again,

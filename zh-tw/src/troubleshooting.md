@@ -129,4 +129,5 @@
   * `startupError`：若從站啟動失敗（`startupFailed: true`），此欄位直接提供底層 SDO 中止代碼或郵箱錯誤訊息（例如 `"slave 1 startup mailbox error: Failed to read entry count for PDO 0x1A01:00: Capability absent"`）。
   * `syncs`：包含同步管理器（Sync Manager）與 PDO 配置。
   * *各插槽執行期錯誤狀態（`<slave> .slave`）*：於鳴志 `MET2-EC00` 上，`slot_err.<slot>.<slave>` 會顯示各切片之 16 位元 `:01 Err` 錯誤字組；`MET2-AI04` 或 `MET2-AO04` 回報 `65535`（`0xFFFF`）代表該切片端子台缺少外部 DC 24V 現場電源。
+  * *邏輯從站投影（`logical-slave-map`）*：啟用 `slave_numbering = "per-module"` 時，可透過 WebSocket `logical-slave-map` 訊息（或 `machine-profile-snapshot.logical_slave_map`）對照邏輯編號 `Slave N`、實體位置 `ESC P` 與插槽編號。若將 `v3` `"per-module"` 設定檔降版至 `1.14.21` 或更早版本而導致啟動時映射指紋不符，請還原切換前備份之 `motion.toml`，或重新以 `flat` 模式核准拓撲。
 * `logs/current/bnc-motion.jsonl`：包含 EtherCAT 拓撲掃描從站數量 (`slaveCount`)、結構化 `coeDiscoveryFailed` 與 `startupMailboxError` 錯誤事件，以及 WebSocket 連線健康指標。

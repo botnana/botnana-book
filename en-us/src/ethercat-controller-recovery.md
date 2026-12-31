@@ -29,7 +29,7 @@ Use the action that matches the current display:
 | HMI state | Action |
 |---|---|
 | Controller is ready and **Rescan EtherCAT** is available | Perform a normal rescan. |
-| Lifecycle is **failed**, **Details** is titled **Controller unavailable**, and **Start controller** is available | Review the saved profile, then start the controller. The command bar may also report that the last-working-settings attempt failed. |
+| Lifecycle is **failed**, **Details** is titled **Controller unavailable**, and **Start controller** is available | Review the saved profile, optionally use **Refresh bus discovery** to inspect current hardware without changing `motion.toml`, then start the controller. The command bar may also report that the last-working-settings attempt failed. |
 | **Start controller** is unavailable because the profile has unsaved changes | Save the intended changes or discard them, then review the saved profile again. |
 | A controller start, including initial boot, is retrying topology verification and the command bar offers **Stop waiting** | Continue waiting, or stop the unproductive topology wait. You do not need to open **Details** to find this action. |
 | Startup is in progress without **Stop waiting** | Wait for success or failure; do not submit another request. Initial startup may not yet have reached the stoppable topology-retry gate, or the current stage may no longer allow stopping. |
@@ -47,6 +47,9 @@ It does not apply unsaved profile edits.
 4. Watch the displayed startup stage and topology retry countdown. During
    topology retry, **Detected slaves** updates from each complete physical scan,
    so added, removed, replaced, or reordered slaves become visible immediately.
+   A confirmed topology mismatch exits the wait early instead of retrying
+   indefinitely. After entering `OP`, the controller runs a 5-second post-OP bus
+   stability check before reporting **Ready**.
 5. Compare **Detected slaves** with the intended physical chain. Displaying a
    changed scan does not save or adopt that topology.
 6. If **Stop waiting** appears and further retry is not useful, follow

@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ad7b3e6b.js";
+            window.path_to_searchindex_js = "searchindex-b0ec87eb.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d45a6f4d.js"></script>
@@ -204,7 +204,7 @@ Topology</strong> 顯示 <strong>Controller unavailable</strong> 時，請使用
 </thead>
 <tbody>
 <tr><td>控制器已就緒且可使用 <strong>Rescan EtherCAT</strong></td><td>執行一般重新掃描。</td></tr>
-<tr><td>生命週期為 <strong>failed</strong>、<strong>Details</strong> 內的標題為 <strong>Controller unavailable</strong>，且可使用 <strong>Start controller</strong></td><td>檢查已儲存設定，再啟動控制器。命令列也可能顯示 Last working settings 啟動嘗試失敗。</td></tr>
+<tr><td>生命週期為 <strong>failed</strong>、<strong>Details</strong> 內的標題為 <strong>Controller unavailable</strong>，且可使用 <strong>Start controller</strong></td><td>檢查已儲存設定，必要時可先使用 <strong>Refresh bus discovery</strong> 在不變更 <code>motion.toml</code> 的前提下重新檢視硬體，再啟動控制器。命令列也可能顯示 Last working settings 啟動嘗試失敗。</td></tr>
 <tr><td>因設定有未儲存變更而無法使用 <strong>Start controller</strong></td><td>儲存預定的變更或將其捨棄，然後重新檢查已儲存設定。</td></tr>
 <tr><td>控制器啟動（包括初始開機）正在重試拓撲驗證，且命令列提供 <strong>Stop waiting</strong></td><td>繼續等待，或停止已無助益的拓撲等待。不必開啟 <strong>Details</strong> 即可找到此操作。</td></tr>
 <tr><td>啟動進行中，但沒有 <strong>Stop waiting</strong></td><td>等待成功或失敗；不要送出另一項要求。初始啟動可能尚未到達可停止的拓撲重試閘門，或目前階段已不再允許停止。</td></tr>
@@ -222,7 +222,8 @@ Topology</strong> 顯示 <strong>Controller unavailable</strong> 時，請使用
 <li>選擇 <strong>Rescan EtherCAT</strong>。</li>
 <li>觀察畫面顯示的啟動階段及拓撲重試倒數。拓撲重試期間，<strong>Detected slaves</strong>
 會在每次完成完整實體掃描後更新，因此可以立即看見新增、移除、更換或重新排序
-的從站。</li>
+的從站。若確認拓撲不符，控制器會提前結束等待而非持續重試。進入 <code>OP</code> 狀態後，
+控制器會執行 5 秒啟動後匯流排穩定度檢查，通過後才回報 <strong>Ready</strong>。</li>
 <li>將 <strong>Detected slaves</strong> 和預定的實體串列逐一比較。顯示變更後的掃描結果不代表
 已儲存或採用該拓撲。</li>
 <li>如果出現 <strong>Stop waiting</strong>，而且繼續重試已無助益，請依照

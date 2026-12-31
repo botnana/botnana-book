@@ -51,7 +51,8 @@ HMI 尚有草稿或正在進行拓撲維護時，請勿直接於後台編輯檔�
 | `product_code` | 預期的 EtherCAT 產品代碼，以十進位整數儲存。 |
 | `wd_proc_data_enabled` | 設為 `true` 時啟用從站程序資料看門狗。 |
 | `is_compound_gateway` | 標記此從站為模組化背板耦合器，啟動時會依 `mapping_fingerprint` 驗證切片配置。 |
-| `mapping_fingerprint` | 預期的有序映射指紋（空 `slots` 舊設定使用 `v1`；有 `slots` 時使用 `v2`）。 |
+| `slave_numbering` | 支援之模組化耦合器的選用編號原則：`"flat"`（預設，未設定時省略）或 `"per-module"`（將各切片投影為獨立邏輯從站編號，無須修改既有 `botnana-apis`）。 |
+| `mapping_fingerprint` | 預期的有序映射指紋（空 `slots` 舊設定使用 `v1`；含 `slots` 之 `"flat"` 設定使用 `v2`；`"per-module"` 設定使用 `v3`）。 |
 | `slots` | 模組化耦合器之選用宣告式背板切片清單，在 TOML 中寫成 `[[slaves.slots]]`。 |
 | `devices` | 產品專用通道及裝置設定；有內容時在 TOML 中寫成 `[[slaves.devices]]`。 |
 
@@ -75,7 +76,15 @@ Configuration** 對該裝置顯示的欄位，或遵循適用的產品試車說�
 | `analog_modes` | 選用的各通道類比模式名稱清單（例如 `"0-10V"`、`"-10-10V"`、`"4-20mA"`），可於 **Slave Configuration** 編輯。 |
 | `filters` | 選用的各組 `u8`（`0..=255`）硬體濾波數值，可於 **Slave Configuration** 編輯。 |
 
-修改 `analog_modes`、`filters` 或 `channel_start` 不會改變正規化 `v2` `mapping_fingerprint`；但新增、移除、更換或重新排列切片仍會在啟動時中止並要求重新調校。移除自訂模式或濾波覆寫後，暖重啟會自動將硬體參數重設回型錄預設值。
+修改 `analog_modes`、`filters` 或 `channel_start` 不會改變正規化 `v2` 或 `v3`
+`mapping_fingerprint`；但新增、移除、更換或重新排列切片仍會在啟動時中止並要求重新
+調校。移除自訂模式或濾波覆寫後，暖重啟會自動將硬體參數重設回型錄預設值。
+
+> **備份與降版安全（`v3` 與 `v2`）**：將模組化耦合器切換至 `slave_numbering =
+> "per-module"` 前，建議先透過 HMI 的 **Download configuration** 匯出備份。
+> `"per-module"` 模式儲存之設定檔會寫入 `v3` `mapping_fingerprint`；若後續降版至
+> `1.14.21` 或更早版本（僅計算 `v2`），啟動時會主動中止以避免誤將 I/O 對應至
+> `flat` 從站編號。請還原先前備份或重新以 `flat` 模式核准拓撲以復原。
 
 ### Group 區段
 

@@ -26,7 +26,7 @@ HMI 會分開管理下列狀態：
 | HMI 狀態 | 操作 |
 |---|---|
 | 控制器已就緒且可使用 **Rescan EtherCAT** | 執行一般重新掃描。 |
-| 生命週期為 **failed**、**Details** 內的標題為 **Controller unavailable**，且可使用 **Start controller** | 檢查已儲存設定，再啟動控制器。命令列也可能顯示 Last working settings 啟動嘗試失敗。 |
+| 生命週期為 **failed**、**Details** 內的標題為 **Controller unavailable**，且可使用 **Start controller** | 檢查已儲存設定，必要時可先使用 **Refresh bus discovery** 在不變更 `motion.toml` 的前提下重新檢視硬體，再啟動控制器。命令列也可能顯示 Last working settings 啟動嘗試失敗。 |
 | 因設定有未儲存變更而無法使用 **Start controller** | 儲存預定的變更或將其捨棄，然後重新檢查已儲存設定。 |
 | 控制器啟動（包括初始開機）正在重試拓撲驗證，且命令列提供 **Stop waiting** | 繼續等待，或停止已無助益的拓撲等待。不必開啟 **Details** 即可找到此操作。 |
 | 啟動進行中，但沒有 **Stop waiting** | 等待成功或失敗；不要送出另一項要求。初始啟動可能尚未到達可停止的拓撲重試閘門，或目前階段已不再允許停止。 |
@@ -43,7 +43,8 @@ HMI 會分開管理下列狀態：
 3. 選擇 **Rescan EtherCAT**。
 4. 觀察畫面顯示的啟動階段及拓撲重試倒數。拓撲重試期間，**Detected slaves**
    會在每次完成完整實體掃描後更新，因此可以立即看見新增、移除、更換或重新排序
-   的從站。
+   的從站。若確認拓撲不符，控制器會提前結束等待而非持續重試。進入 `OP` 狀態後，
+   控制器會執行 5 秒啟動後匯流排穩定度檢查，通過後才回報 **Ready**。
 5. 將 **Detected slaves** 和預定的實體串列逐一比較。顯示變更後的掃描結果不代表
    已儲存或採用該拓撲。
 6. 如果出現 **Stop waiting**，而且繼續重試已無助益，請依照
